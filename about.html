@@ -232,7 +232,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 }
 @keyframes ptrise{from{opacity:.001;transform:translateY(28px)}to{opacity:1;transform:none}}
 </style>
-<div class="pt-curtain" aria-hidden="true"><img src="img/logo-tree-mark.png" alt=""></div>
+<div class="pt-curtain" aria-hidden="true"><img src="img/logo-tree-mark.webp" alt=""></div>
 <script>
 /* Page transitions + always land at the top of a new page (no visible scrolling) */
 (function(){
@@ -245,7 +245,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   land();
   document.addEventListener('DOMContentLoaded',land);
   function reveal(){ land(); requestAnimationFrame(function(){ d.classList.remove('pt-leave','pt-start'); d.classList.add('pt-ready'); }); }
-  if(document.readyState==='complete') reveal(); else window.addEventListener('load',function(){ reveal(); setTimeout(land,60); });
+  if(document.readyState!=='loading') reveal(); else document.addEventListener('DOMContentLoaded',reveal); window.addEventListener('load',function(){ setTimeout(land,60); });
   setTimeout(reveal,2500);
   window.addEventListener('pageshow',function(e){ if(e.persisted){ d.classList.remove('pt-leave'); reveal(); } });
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -267,9 +267,13 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 
 <title>About · Gethsemane</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap">
+<link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 /* Layout: an editorial garden journal. Warm paper and wide margins; a thin, high-contrast serif
    for headlines (the quiet luxury of the references); DM Sans for reading; small mono labels.
@@ -966,7 +970,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <header class="site-header" id="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Gethsemane Kingdom Network International, home">
-      <img class="logo-h" src="img/logo-horizontal.png" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
+      <img class="logo-h" src="img/logo-horizontal.webp" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="about.html">About</a><a href="sermons.html">Sermons</a><a href="arms.html">Our arms</a><a href="gsom.html#top">GSOM</a><a href="register.html">Apply to GSOM</a><a href="index.html#give">Give</a>
@@ -981,7 +985,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 
 <div class="menu" id="menu" hidden>
   <div class="wrap nav">
-    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.png" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
+    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.webp" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
     <button class="burger" id="menu-close">Close<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3 3 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
   <div class="wrap menu-grid">
@@ -1006,7 +1010,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <main id="top">
 <!-- ABOUT HERO -->
 <section class="ap-hero" aria-label="About Gethsemane">
-  <div class="ap-bg"><img src="img/congregation.jpg" alt="" fetchpriority="high"></div>
+  <div class="ap-bg"><img src="img/congregation.webp" alt="" fetchpriority="high"></div>
   <div class="wrap ap-hero-in">
     <span class="label">About us</span>
     <h1><span class="ln"><span>A praying church,</span></span><span class="ln"><span><em>rooted in the garden</em></span></span></h1>
@@ -1026,7 +1030,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
       <article><span class="label">Gethsemane is an experience</span><p>Transformation into the likeness of the Christos.</p></article>
     </div>
     <div class="emblem2">
-      <div class="emblem2-head"><img src="img/logo-tree-mark.png" alt="The Gethsemane tree emblem" loading="lazy"><div><span class="label">Our emblem</span><p class="emblem2-q">“Except a corn of wheat fall into the ground and die, it abideth alone: but if it die, it bringeth forth much fruit.” <span>John 12:24</span></p></div></div>
+      <div class="emblem2-head"><img src="img/logo-tree-mark.webp" alt="The Gethsemane tree emblem" loading="lazy"><div><span class="label">Our emblem</span><p class="emblem2-q">“Except a corn of wheat fall into the ground and die, it abideth alone: but if it die, it bringeth forth much fruit.” <span>John 12:24</span></p></div></div>
       <ul class="emblem2-list">
         <li><span class="label">The dried roots</span><p>Death: the seed that falls into the ground.</p></li>
         <li><span class="label">The living tree</span><p>Life: the fruit that comes after.</p></li>
@@ -1054,8 +1058,8 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <!-- OUR FOUNDER (CCI "Our lead pastor" / COZA pastor band). Replace bracketed details with his real biography -->
 <section class="ap-founder" id="founder">
   <div class="apf-photo" id="apf-car">
-    <div class="apf-slide on" data-cap="Apostle David Dauda"><img src="img/founder-david-dauda.webp" width="800" height="1200" alt="Apostle David Dauda, Founder of Gethsemane Kingdom Network Int’l"></div>
-    <div class="apf-slide framed" data-cap="With his wife, Mrs. Amarachi Gift David Dauda"><img class="apf-blur" src="img/founder-couple-s.jpg" alt="" aria-hidden="true"><figure class="apf-frame"><img src="img/founder-couple-s.jpg" alt="Apostle David Dauda and his wife, Mrs. Amarachi Gift David Dauda" width="425" height="393"></figure></div>
+    <div class="apf-slide on" data-cap="Apostle David Dauda"><img loading="lazy" decoding="async" src="img/founder-david-dauda.webp" width="800" height="1200" alt="Apostle David Dauda, Founder of Gethsemane Kingdom Network Int’l"></div>
+    <div class="apf-slide framed" data-cap="With his wife, Mrs. Amarachi Gift David Dauda"><img loading="lazy" decoding="async" class="apf-blur" src="img/founder-couple-s.webp" alt="" aria-hidden="true"><figure class="apf-frame"><img loading="lazy" decoding="async" src="img/founder-couple-s.webp" alt="Apostle David Dauda and his wife, Mrs. Amarachi Gift David Dauda" width="425" height="393"></figure></div>
     <div class="apf-car-ui"><span class="apf-cap" id="apf-cap">Apostle David Dauda</span><span class="apf-dots" id="apf-dots"><button aria-label="Show photo 1" class="on"></button><button aria-label="Show photo 2"></button></span></div>
   </div>
   <div class="wrap apf-grid">
@@ -1078,11 +1082,11 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
     <div class="ap-sec-head center"><span class="label">Our journey</span><h2 class="title">How far <em>God has brought us</em></h2></div>
     <div class="tl2" id="tl2">
       <span class="tl2-line" aria-hidden="true"><i id="tl2-fill"></i></span>
-      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/prayer.jpg" alt="" loading="lazy"><div class="st-tx"><b>Called</b><h3>The sent man</h3><p>Apostle David Dauda, a Biochemistry graduate of the Federal Polytechnic, Bida, trained at Eternity Network International School of Ministry, Zaria (now Koinonia School of Ministry). He founds Gethsemane Kingdom Network International with one mandate: to raise kingdom emissaries and bring about true Christianity.</p></div></div></article>
-      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/congregation.jpg" alt="" loading="lazy"><div class="st-tx"><b>Named</b><h3>Gethsemane</h3><p>An agenda of God, to bring re-order and restoration of the Kingdom of God to the earth and men, and an experience: transformation into the likeness of the Christos (John 12:24).</p></div></div></article>
-      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/service.jpg" alt="" loading="lazy"><div class="st-tx"><b>Rooted</b><h3>Roots and a living tree</h3><p>The dried roots speak of death, the living tree of life. Except a corn of wheat fall into the ground and die, it abides alone; if it dies, it brings forth much fruit.</p></div></div></article>
-      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/word.jpg" alt="" loading="lazy"><div class="st-tx"><b>Sent</b><h3>Four arms of expression</h3><p>School Ministry, Mission &amp; Welfare, Church &amp; Fellowship, and Media carry the vision into schools, villages, prisons, homes, streets and screens.</p></div></div></article>
-      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/worship.jpg" alt="" loading="lazy"><div class="st-tx"><b>Today</b><h3>A kingdom network</h3><p>A family that meets every Sunday and prays every Thursday, and a School of Ministry that has trained six waves of students. Wave 7 is now enrolling.</p></div></div></article>
+      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/prayer.webp" alt="" loading="lazy"><div class="st-tx"><b>Called</b><h3>The sent man</h3><p>Apostle David Dauda, a Biochemistry graduate of the Federal Polytechnic, Bida, trained at Eternity Network International School of Ministry, Zaria (now Koinonia School of Ministry). He founds Gethsemane Kingdom Network International with one mandate: to raise kingdom emissaries and bring about true Christianity.</p></div></div></article>
+      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/congregation.webp" alt="" loading="lazy"><div class="st-tx"><b>Named</b><h3>Gethsemane</h3><p>An agenda of God, to bring re-order and restoration of the Kingdom of God to the earth and men, and an experience: transformation into the likeness of the Christos (John 12:24).</p></div></div></article>
+      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/service.webp" alt="" loading="lazy"><div class="st-tx"><b>Rooted</b><h3>Roots and a living tree</h3><p>The dried roots speak of death, the living tree of life. Except a corn of wheat fall into the ground and die, it abides alone; if it dies, it brings forth much fruit.</p></div></div></article>
+      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/word.webp" alt="" loading="lazy"><div class="st-tx"><b>Sent</b><h3>Four arms of expression</h3><p>School Ministry, Mission &amp; Welfare, Church &amp; Fellowship, and Media carry the vision into schools, villages, prisons, homes, streets and screens.</p></div></div></article>
+      <article class="st"><span class="st-dot" aria-hidden="true"></span><div class="st-card"><img src="img/worship.webp" alt="" loading="lazy"><div class="st-tx"><b>Today</b><h3>A kingdom network</h3><p>A family that meets every Sunday and prays every Thursday, and a School of Ministry that has trained six waves of students. Wave 7 is now enrolling.</p></div></div></article>
     </div>
   </div>
 </section>
@@ -1135,7 +1139,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <aside class="welcome" id="welcome" aria-label="Plan a visit">
   <button class="x" id="welcome-x" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1 1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <p>We’d love to welcome you this Sunday.</p>
-  <a class="pill dark" href="index.html#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.png" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="pill dark" href="index.html#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.webp" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="pill ghost" href="index.html#visit">Send a prayer request<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </aside>
 
