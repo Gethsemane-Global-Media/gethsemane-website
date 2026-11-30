@@ -120,7 +120,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 }
 @keyframes ptrise{from{opacity:.001;transform:translateY(28px)}to{opacity:1;transform:none}}
 </style>
-<div class="pt-curtain" aria-hidden="true"><img src="img/logo-tree-mark.png" alt=""></div>
+<div class="pt-curtain" aria-hidden="true"><img src="img/logo-tree-mark.webp" alt=""></div>
 <script>
 /* Page transitions + always land at the top of a new page (no visible scrolling) */
 (function(){
@@ -133,7 +133,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   land();
   document.addEventListener('DOMContentLoaded',land);
   function reveal(){ land(); requestAnimationFrame(function(){ d.classList.remove('pt-leave','pt-start'); d.classList.add('pt-ready'); }); }
-  if(document.readyState==='complete') reveal(); else window.addEventListener('load',function(){ reveal(); setTimeout(land,60); });
+  if(document.readyState!=='loading') reveal(); else document.addEventListener('DOMContentLoaded',reveal); window.addEventListener('load',function(){ setTimeout(land,60); });
   setTimeout(reveal,2500);
   window.addEventListener('pageshow',function(e){ if(e.persisted){ d.classList.remove('pt-leave'); reveal(); } });
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,9 +155,13 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 
 <title>Our Arms · Gethsemane</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap">
+<link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 /* Layout: an editorial garden journal. Warm paper and wide margins; a thin, high-contrast serif
    for headlines (the quiet luxury of the references); DM Sans for reading; small mono labels.
@@ -854,7 +858,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <header class="site-header" id="site-header">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Gethsemane Kingdom Network International, home">
-      <img class="logo-h" src="img/logo-horizontal.png" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
+      <img class="logo-h" src="img/logo-horizontal.webp" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="about.html">About</a><a href="sermons.html">Sermons</a><a href="arms.html">Our arms</a><a href="gsom.html#top">GSOM</a><a href="register.html">Apply to GSOM</a><a href="index.html#give">Give</a>
@@ -869,7 +873,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 
 <div class="menu" id="menu" hidden>
   <div class="wrap nav">
-    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.png" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
+    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.webp" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
     <button class="burger" id="menu-close">Close<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3 3 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
   <div class="wrap menu-grid">
@@ -894,7 +898,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <main id="top">
 <!-- ARMS HERO -->
 <section class="ah" id="arms-hero" aria-label="Our arms">
-  <div class="ah-bg"><img src="img/congregation.jpg" alt="The Gethsemane congregation worshipping together" fetchpriority="high"></div>
+  <div class="ah-bg"><img src="img/congregation.webp" alt="The Gethsemane congregation worshipping together" fetchpriority="high"></div>
   <div class="wrap ah-in">
     <h1><span class="ln"><span>Four arms,</span></span><span class="ln"><span>one <em>body.</em></span></span></h1>
     <div class="ah-row">
@@ -910,7 +914,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
   <div class="wrap">
     <div class="al-head"><span class="label">The arms</span><h2 class="title">Find where <em>you belong</em></h2><p class="sub">Tap an arm to see what it does and how to join.</p></div>
     <ol class="al-list" id="al-list">
-      <li class="al" data-img="img/gsom/about.jpg" data-pos="40% 35%">
+      <li class="al" data-img="img/gsom/about.webp" data-pos="40% 35%">
         <button class="al-row" aria-expanded="true" aria-controls="al-p0" id="al-b0">
           <span class="al-n">01</span>
           <span class="al-name">School Ministry</span>
@@ -920,7 +924,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
         </button>
         <div class="al-panel" id="al-p0" role="region" aria-labelledby="al-b0">
           <div class="al-in">
-            <figure class="al-ph"><img src="img/gsom/about.jpg" alt="" loading="lazy" style="object-position:40% 35%"></figure>
+            <figure class="al-ph"><img src="img/gsom/about.webp" alt="" loading="lazy" style="object-position:40% 35%"></figure>
             <div class="al-tx">
               <h3>School Ministry arm</h3>
               <p>The School Ministry arm trains believers and raises a younger generation. The Gethsemane School of Ministry (GSOM) is active now, with a theology school and conventional schools to follow.</p>
@@ -931,7 +935,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
           </div>
         </div>
       </li>
-      <li class="al" data-img="img/service.jpg" data-pos="60% 45%">
+      <li class="al" data-img="img/service.webp" data-pos="60% 45%">
         <button class="al-row" aria-expanded="false" aria-controls="al-p1" id="al-b1">
           <span class="al-n">02</span>
           <span class="al-name">Mission &amp; Welfare</span>
@@ -941,7 +945,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
         </button>
         <div class="al-panel" id="al-p1" role="region" aria-labelledby="al-b1" data-closed>
           <div class="al-in">
-            <figure class="al-ph"><img src="img/service.jpg" alt="" loading="lazy" style="object-position:60% 45%"></figure>
+            <figure class="al-ph"><img src="img/service.webp" alt="" loading="lazy" style="object-position:60% 45%"></figure>
             <div class="al-tx">
               <h3>Mission &amp; Welfare arm</h3>
               <p>The Mission and Welfare arm carries the gospel and the love of Christ beyond our walls, to villages, children and schools, prisons, homes and the streets.</p>
@@ -952,7 +956,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
           </div>
         </div>
       </li>
-      <li class="al" data-img="img/congregation.jpg" data-pos="50% 45%">
+      <li class="al" data-img="img/congregation.webp" data-pos="50% 45%">
         <button class="al-row" aria-expanded="false" aria-controls="al-p2" id="al-b2">
           <span class="al-n">03</span>
           <span class="al-name">Church &amp; Fellowship</span>
@@ -962,7 +966,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
         </button>
         <div class="al-panel" id="al-p2" role="region" aria-labelledby="al-b2" data-closed>
           <div class="al-in">
-            <figure class="al-ph"><img src="img/congregation.jpg" alt="" loading="lazy" style="object-position:50% 45%"></figure>
+            <figure class="al-ph"><img src="img/congregation.webp" alt="" loading="lazy" style="object-position:50% 45%"></figure>
             <div class="al-tx">
               <h3>Church &amp; Fellowship arm</h3>
               <p>The Church and Fellowship arm is where the Gethsemane family gathers: in fellowship, in worship and prayer, and in a shared community lifestyle.</p>
@@ -973,7 +977,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
           </div>
         </div>
       </li>
-      <li class="al" data-img="img/word-listen.jpg" data-pos="45% 40%">
+      <li class="al" data-img="img/word-listen.webp" data-pos="45% 40%">
         <button class="al-row" aria-expanded="false" aria-controls="al-p3" id="al-b3">
           <span class="al-n">04</span>
           <span class="al-name">Media</span>
@@ -983,7 +987,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
         </button>
         <div class="al-panel" id="al-p3" role="region" aria-labelledby="al-b3" data-closed>
           <div class="al-in">
-            <figure class="al-ph"><img src="img/word-listen.jpg" alt="" loading="lazy" style="object-position:45% 40%"></figure>
+            <figure class="al-ph"><img src="img/word-listen.webp" alt="" loading="lazy" style="object-position:45% 40%"></figure>
             <div class="al-tx">
               <h3>Media arm</h3>
               <p>The Media arm takes the message beyond the room through online channels and media content, with a TV channel to come.</p>
@@ -1056,7 +1060,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 <aside class="welcome" id="welcome" aria-label="Plan a visit">
   <button class="x" id="welcome-x" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1 1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <p>We’d love to welcome you this Sunday.</p>
-  <a class="pill dark" href="index.html#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.png" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="pill dark" href="index.html#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.webp" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="pill ghost" href="index.html#visit">Send a prayer request<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </aside>
 

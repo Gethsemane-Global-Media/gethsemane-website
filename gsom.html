@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gethsemane School of Ministry</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap">
+<link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 /* GSOM: the church site's type system (Bricolage + DM Sans) dressed in GSOM's own palette:
    oxblood, ember, parchment and gold, taken from the school's existing site. */
@@ -426,7 +430,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 }
 @keyframes ptrise{from{opacity:.001;transform:translateY(28px)}to{opacity:1;transform:none}}
 </style>
-<div class="pt-curtain" aria-hidden="true"><img src="img/gsom/logo.png" alt=""></div>
+<div class="pt-curtain" aria-hidden="true"><img src="img/gsom/logo.webp" alt=""></div>
 <script>
 /* Page transitions + always land at the top of a new page (no visible scrolling) */
 (function(){
@@ -439,7 +443,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   land();
   document.addEventListener('DOMContentLoaded',land);
   function reveal(){ land(); requestAnimationFrame(function(){ d.classList.remove('pt-leave','pt-start'); d.classList.add('pt-ready'); }); }
-  if(document.readyState==='complete') reveal(); else window.addEventListener('load',function(){ reveal(); setTimeout(land,60); });
+  if(document.readyState!=='loading') reveal(); else document.addEventListener('DOMContentLoaded',reveal); window.addEventListener('load',function(){ setTimeout(land,60); });
   setTimeout(reveal,2500);
   window.addEventListener('pageshow',function(e){ if(e.persisted){ d.classList.remove('pt-leave'); reveal(); } });
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -474,7 +478,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 <!-- Application forms used on the existing GSOM site -->
 <header class="site-header" id="site-header">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="GSOM, Gethsemane School of Ministry, home"><img class="nav-logo" src="img/gsom/logo.png" alt="GSOM, Gethsemane School of Ministry" width="220" height="240"></a>
+    <a class="brand" href="#top" aria-label="GSOM, Gethsemane School of Ministry, home"><img class="nav-logo" src="img/gsom/logo.webp" alt="GSOM, Gethsemane School of Ministry" width="220" height="240"></a>
     <nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#why">Why GSOM</a><a href="#courses">Courses</a><a href="#training">Training</a><a href="#values">Values</a><a href="#faq">FAQ</a><a href="#testimony">Testimony</a><a href="#contact">Contact</a></nav>
     <div class="nav-right">
       <a class="pill gold" href="register.html"><span class="t">Apply for Wave 7</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
@@ -485,7 +489,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 <main id="top">
 
 <section class="gh" id="ghero" aria-label="Welcome">
-  <div class="gh-bg" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/gsom/graduates-m.jpg"><img src="img/gsom/graduates.jpg" alt="" fetchpriority="high"></picture></div>
+  <div class="gh-bg" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/gsom/graduates-m.webp"><img src="img/gsom/graduates.webp" alt="" fetchpriority="high"></picture></div>
   <div class="wrap gh-in">
     <span class="gh-tag"><i aria-hidden="true"></i>Wave 7 · Now enrolling</span>
     <h1><span class="ln"><span>Welcome to</span></span><span class="ln"><span>Gethsemane</span></span><span class="ln"><span><em>School of Ministry</em></span></span></h1>
@@ -516,7 +520,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <h2>The Ark is open, equipping a younger generation with the <em>ancient wisdom</em> of the Kingdom.</h2>
     </div>
     <div class="about-grid">
-      <figure class="about-photo" style="margin:0"><img src="img/gsom/about.jpg" alt="Apostle David Dauda ministering" loading="lazy"></figure>
+      <figure class="about-photo" style="margin:0"><img src="img/gsom/about.webp" alt="Apostle David Dauda ministering" loading="lazy"></figure>
       <div class="about-copy">
         <p>We are a <strong>“Cave of Adullam”</strong>: a training ground where the distressed and those searching for purpose are transformed into mighty men and women. We exist to bridge the gap, pouring the wisdom of the fathers into the strength of the sons and daughters.</p>
         <p class="mandate"><strong>Our mandate:</strong> to raise a people who are <strong>chaste in hope</strong>, <strong>enforcing the Kingdom in faith</strong>, and <strong>winning the world in love</strong>.</p>
@@ -564,11 +568,11 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <p class="sub">Five courses over eight months. Tap a course to read what it covers.</p>
     </div>
     <div class="course-grid" id="course-grid">
-      <button class="course" data-c="pneumatology"><span class="im"><span class="tag">Spirit</span><img src="img/gsom/c-pneuma-photo.jpg" alt="" loading="lazy"></span><span class="body"><h3>Pneumatology</h3><p>Moving from theology to intimacy with the Holy Spirit.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
-      <button class="course" data-c="leadership"><span class="im"><span class="tag">Character</span><img src="img/gsom/c-lead-photo.jpg" alt="" loading="lazy"></span><span class="body"><h3>Leadership</h3><p>The ability to harness human and material resources to achieve a common goal, starting with the ability to lead yourself.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
-      <button class="course" data-c="ministry"><span class="im"><span class="tag">Service</span><img src="img/gsom/c-ministry-photo.jpg" alt="" loading="lazy"></span><span class="body"><h3>Ministry</h3><p>Ministry is simply Kingdom service: scriptural contributions motivated by love for Jesus, not titles or lordship.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
-      <button class="course" data-c="self"><span class="im"><span class="tag">Identity</span><img src="img/gsom/c-self-photo.jpg" alt="" loading="lazy"></span><span class="body"><h3>Self Discovery &amp; Personal Transformation</h3><p>You cannot live correctly if you cannot identify yourself.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
-      <button class="course" data-c="finance"><span class="im"><span class="tag">Dominion</span><img src="img/gsom/c-finance-photo.jpg" alt="" loading="lazy"></span><span class="body"><h3>Finance</h3><p>Financial dominion is the ability to totally conquer lack and poverty.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
+      <button class="course" data-c="pneumatology"><span class="im"><span class="tag">Spirit</span><img src="img/gsom/c-pneuma-photo.webp" alt="" loading="lazy"></span><span class="body"><h3>Pneumatology</h3><p>Moving from theology to intimacy with the Holy Spirit.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
+      <button class="course" data-c="leadership"><span class="im"><span class="tag">Character</span><img src="img/gsom/c-lead-photo.webp" alt="" loading="lazy"></span><span class="body"><h3>Leadership</h3><p>The ability to harness human and material resources to achieve a common goal, starting with the ability to lead yourself.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
+      <button class="course" data-c="ministry"><span class="im"><span class="tag">Service</span><img src="img/gsom/c-ministry-photo.webp" alt="" loading="lazy"></span><span class="body"><h3>Ministry</h3><p>Ministry is simply Kingdom service: scriptural contributions motivated by love for Jesus, not titles or lordship.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
+      <button class="course" data-c="self"><span class="im"><span class="tag">Identity</span><img src="img/gsom/c-self-photo.webp" alt="" loading="lazy"></span><span class="body"><h3>Self Discovery &amp; Personal Transformation</h3><p>You cannot live correctly if you cannot identify yourself.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
+      <button class="course" data-c="finance"><span class="im"><span class="tag">Dominion</span><img src="img/gsom/c-finance-photo.webp" alt="" loading="lazy"></span><span class="body"><h3>Finance</h3><p>Financial dominion is the ability to totally conquer lack and poverty.</p><span class="more">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></span></span></button>
     </div>
   </div>
 </section>
@@ -581,7 +585,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <p>Registration for Wave 7 is open until <b>Saturday, 30 January 2027</b>. It takes a few minutes, and your interview is booked the moment you submit.</p>
       <a class="pill ember" href="register.html" style="justify-self:start">Enroll for Wave 7<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
     </div>
-    <figure class="become-photo" style="margin:0"><img src="img/gsom/volunteer.jpg" alt="A graduating GSOM class together" loading="lazy"></figure>
+    <figure class="become-photo" style="margin:0"><img src="img/gsom/volunteer.webp" alt="A graduating GSOM class together" loading="lazy"></figure>
   </div>
 </section>
 
@@ -620,7 +624,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 </section>
 
 <section class="mode" aria-label="Class format">
-  <div class="mode-photo"><img src="img/gsom/g5.jpg" alt="GSOM students rejoicing together" loading="lazy"></div>
+  <div class="mode-photo"><img src="img/gsom/g5.webp" alt="GSOM students rejoicing together" loading="lazy"></div>
   <div class="mode-copy">
     <span class="label">Classes hold both</span>
     <h2>Online &amp; <em>physical</em></h2>
@@ -660,12 +664,12 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
   </div>
   <div class="gallery" aria-label="Moments from GSOM">
     <div class="g-track" id="g-track">
-      <figure><img src="img/gsom/g1.jpg" alt="Two GSOM graduates" loading="lazy"></figure>
-      <figure><img src="img/gsom/g2.jpg" alt="Students ministering in prayer" loading="lazy"></figure>
-      <figure><img src="img/gsom/g3.jpg" alt="Students during a service" loading="lazy"></figure>
-      <figure><img src="img/gsom/g4.jpg" alt="A graduate receiving a certificate" loading="lazy"></figure>
-      <figure><img src="img/gsom/g5.jpg" alt="Students rejoicing" loading="lazy"></figure>
-      <figure><img src="img/gsom/g6.jpg" alt="GSOM students outdoors" loading="lazy"></figure>
+      <figure><img src="img/gsom/g1.webp" alt="Two GSOM graduates" loading="lazy"></figure>
+      <figure><img src="img/gsom/g2.webp" alt="Students ministering in prayer" loading="lazy"></figure>
+      <figure><img src="img/gsom/g3.webp" alt="Students during a service" loading="lazy"></figure>
+      <figure><img src="img/gsom/g4.webp" alt="A graduate receiving a certificate" loading="lazy"></figure>
+      <figure><img src="img/gsom/g5.webp" alt="Students rejoicing" loading="lazy"></figure>
+      <figure><img src="img/gsom/g6.webp" alt="GSOM students outdoors" loading="lazy"></figure>
     </div>
   </div>
   <div class="wrap final"><a class="pill ember" href="register.html">Enroll for Wave 7<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
@@ -677,7 +681,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="#top"><img src="img/gsom/logo2.png" alt="" width="220" height="240"><span><b>GSOM</b><small>Gethsemane School of Ministry</small></span></a>
+        <a class="brand" href="#top"><img loading="lazy" decoding="async" src="img/gsom/logo2.webp" alt="" width="220" height="240"><span><b>GSOM</b><small>Gethsemane School of Ministry</small></span></a>
         <p>To raise a people who, in hope of eternal life, are chaste; in faith, enforcing the Kingdom; and in love, winning the world.</p>
       </div>
       <div><span class="label">Quick links</span><ul><li><a href="#top">Home</a></li><li><a href="#courses">Our courses</a></li><li><a href="#values">Core values</a></li><li><a href="index.html">Gethsemane Kingdom Network</a></li></ul></div>
@@ -708,7 +712,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet-panel">
     <div class="sheet-top"><span class="label">GSOM course</span><button class="sheet-x" id="sheet-x" aria-label="Close course details"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
-    <div class="sheet-img"><img id="sheet-img" src="img/gsom/c-pneuma-photo.jpg" alt=""></div>
+    <div class="sheet-img"><img id="sheet-img" src="img/gsom/c-pneuma-photo.webp" alt=""></div>
     <div class="sheet-body" id="sheet-body"></div>
   </div>
 </div>

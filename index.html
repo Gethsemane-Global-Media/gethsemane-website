@@ -1,9 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Gethsemane Church</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap">
+<link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+</style>
 <style>
 /* Layout: an editorial garden journal. Warm paper and wide margins; a thin, high-contrast serif
    for headlines (the quiet luxury of the references); DM Sans for reading; small mono labels.
@@ -581,19 +585,6 @@ footer .foot-bottom{border-top-color:rgba(255,255,255,.3)!important}
 footer .pill.light{background:#fff;color:#2F5A20}
 footer .pill.light .ar{background:#2F5A20;color:#fff}
 
-/* ---------- Loader: logo + count, then a spiral of photos opens into the hero ---------- */
-.loader{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;overflow:hidden}
-.loader.out{transition:opacity .7s ease,visibility 0s .7s;opacity:0;visibility:hidden}
-.ld-center{position:relative;z-index:3;display:grid;justify-items:center;gap:12px;transition:transform .8s var(--ease),opacity .6s ease}
-.ld-logo{width:84px;height:84px;animation:ldpulse 1.6s ease-in-out infinite}
-.ld-word{font-family:var(--f-serif);font-weight:500;font-size:1.4rem;letter-spacing:.32em;text-transform:uppercase;color:var(--olive);padding-left:.32em}
-.ld-bar{width:160px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
-.ld-bar i{display:block;height:100%;width:0;background:var(--rust)}
-.ld-num{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.ld-spiral{position:absolute;inset:0;z-index:2}
-.ld-spiral img{position:absolute;left:50%;top:50%;width:clamp(110px,14vw,190px);aspect-ratio:4/5;object-fit:cover;margin:calc(clamp(110px,14vw,190px) * -.625) 0 0 calc(clamp(110px,14vw,190px) * -.5);border-radius:3px;box-shadow:0 24px 40px -24px rgba(31,32,28,.55);opacity:0;will-change:transform,opacity}
-.loading .hero *{animation-play-state:paused!important}
-@keyframes ldpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
 /* ---------- Calling sub-section + clearer section breaks on phones ---------- */
 .sub-head{display:grid;gap:10px;margin:clamp(70px,9vw,120px) 0 22px}
@@ -886,17 +877,6 @@ main > section#app.appsec{padding-bottom:0!important}
   </defs>
 </svg>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="ld-spiral" id="ld-spiral">
-    <img src="img/worship.jpg" alt=""><img src="img/prayer-bowed.jpg" alt=""><img src="img/congregation.jpg" alt=""><img src="img/word-listen.jpg" alt=""><img src="img/service.jpg" alt=""><img src="img/worship-standing.jpg" alt=""><img src="img/prayer.jpg" alt=""><img src="img/word-bibles.jpg" alt="">
-  </div>
-  <div class="ld-center" id="ld-center">
-    <img class="ld-logo" src="img/logo-tree-mark.png" alt="">
-    <span class="ld-word">Gethsemane</span>
-    <span class="ld-bar"><i id="ld-bar"></i></span>
-    <span class="ld-num" id="ld-num">0</span>
-  </div>
-</div>
 <style id="pt-style">
 .pt-curtain{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#F3EEE6;transform:translateY(0);transition:transform .7s cubic-bezier(.76,0,.24,1);pointer-events:none}
 .pt-curtain img{width:64px;height:auto;opacity:.95;transition:opacity .3s ease,transform .7s cubic-bezier(.76,0,.24,1)}
@@ -911,7 +891,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 }
 @keyframes ptrise{from{opacity:.001;transform:translateY(28px)}to{opacity:1;transform:none}}
 </style>
-<div class="pt-curtain" aria-hidden="true" style="transform:translateY(-100%)"><img src="img/logo-tree-mark.png" alt=""></div>
+<div class="pt-curtain" aria-hidden="true" style="transform:translateY(-100%)"><img src="img/logo-tree-mark.webp" alt=""></div>
 <script>
 /* Page transitions + always land at the top of a new page (no visible scrolling) */
 (function(){
@@ -924,7 +904,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   land();
   document.addEventListener('DOMContentLoaded',land);
   function reveal(){ land(); requestAnimationFrame(function(){ d.classList.remove('pt-leave','pt-start'); d.classList.add('pt-ready'); }); }
-  if(document.readyState==='complete') reveal(); else window.addEventListener('load',function(){ reveal(); setTimeout(land,60); });
+  if(document.readyState!=='loading') reveal(); else document.addEventListener('DOMContentLoaded',reveal); window.addEventListener('load',function(){ setTimeout(land,60); });
   setTimeout(reveal,2500);
   window.addEventListener('pageshow',function(e){ if(e.persisted){ d.classList.remove('pt-leave'); reveal(); } });
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -945,7 +925,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 <header class="site-header" id="site-header">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Gethsemane Kingdom Network International, home">
-      <img class="logo-h" src="img/logo-horizontal.png" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
+      <img class="logo-h" src="img/logo-horizontal.webp" alt="Gethsemane Kingdom Network Int’l" width="760" height="193">
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="about.html">About</a><a href="sermons.html">Sermons</a><a href="arms.html">Our arms</a><a href="gsom.html#top">GSOM</a><a href="register.html">Apply to GSOM</a><a href="#give">Give</a>
@@ -960,7 +940,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 
 <div class="menu" id="menu" hidden>
   <div class="wrap nav">
-    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.png" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
+    <span class="brand"><img class="brand-mark" src="img/logo-tree-mark.webp" alt="" style="width:40px;height:40px"><span class="wordmark">Gethsemane<small>Kingdom Network Int’l</small></span></span>
     <button class="burger" id="menu-close">Close<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3 3 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
   <div class="wrap menu-grid">
@@ -986,7 +966,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 
 <!-- HERO -->
 <section class="hero2" id="hero-static" aria-label="Welcome">
-  <div class="h2-bg"><img src="img/worship.jpg" alt="A woman worshipping with eyes closed and hands lifted" fetchpriority="high"></div>
+  <div class="h2-bg"><img src="img/worship.webp" alt="A woman worshipping with eyes closed and hands lifted" fetchpriority="high"></div>
   <div class="wrap h2-in">
     <h1><span class="ln"><span>Where the weary</span></span><span class="ln"><span>find <em>rest.</em></span></span></h1>
     <div class="h2-row">
@@ -1008,10 +988,10 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   <div class="wrap">
     <div class="paths-head"><span class="label">Welcome home</span><h2 class="title">Where would you like <em>to start?</em></h2></div>
     <div class="path-grid">
-      <a class="path" href="#faq"><span class="pn">01</span><img src="img/worship-standing.jpg" alt="" loading="lazy"><span class="pt"><b>I’m new here</b><small>What to expect on your first Sunday</small></span></a>
-      <a class="path" href="#gather"><span class="pn">02</span><img src="img/service.jpg" alt="" loading="lazy"><span class="pt"><b>Gather with us</b><small>Sunday, Thursday and daily prayer</small></span></a>
-      <a class="path" href="arms.html"><span class="pn">03</span><img src="img/congregation.jpg" alt="" loading="lazy"><span class="pt"><b>Find your place</b><small>Serve through one of our four arms</small></span></a>
-      <a class="path" href="#visit"><span class="pn">04</span><img src="img/prayer-bowed.jpg" alt="" loading="lazy"><span class="pt"><b>Pray with us</b><small>Send a prayer request</small></span></a>
+      <a class="path" href="#faq"><span class="pn">01</span><img src="img/worship-standing.webp" alt="" loading="lazy"><span class="pt"><b>I’m new here</b><small>What to expect on your first Sunday</small></span></a>
+      <a class="path" href="#gather"><span class="pn">02</span><img src="img/service.webp" alt="" loading="lazy"><span class="pt"><b>Gather with us</b><small>Sunday, Thursday and daily prayer</small></span></a>
+      <a class="path" href="arms.html"><span class="pn">03</span><img src="img/congregation.webp" alt="" loading="lazy"><span class="pt"><b>Find your place</b><small>Serve through one of our four arms</small></span></a>
+      <a class="path" href="#visit"><span class="pn">04</span><img src="img/prayer-bowed.webp" alt="" loading="lazy"><span class="pt"><b>Pray with us</b><small>Send a prayer request</small></span></a>
     </div>
   </div>
 </section>
@@ -1021,7 +1001,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 <section class="gather" id="gather">
   <div class="wrap gather-grid">
     <figure class="shot gather-photo">
-      <div class="im"><img src="img/service.jpg" alt="The congregation seated during a service, with the band at the front" loading="lazy"></div>
+      <div class="im"><img src="img/service.webp" alt="The congregation seated during a service, with the band at the front" loading="lazy"></div>
       <figcaption><b>Sunday Service</b><span>Worship · Word · Prayer</span></figcaption>
     </figure>
     <div>
@@ -1044,7 +1024,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 <!-- GSOM: Gethsemane School of Ministry, Wave 7 intake -->
 <section class="gsom-band" id="gsom" aria-labelledby="gsom-title">
   <div class="wrap gsom-grid">
-    <figure class="gsom-photo"><img src="img/gsom/graduates.jpg" alt="Gethsemane School of Ministry graduates" loading="lazy"></figure>
+    <figure class="gsom-photo"><img src="img/gsom/graduates.webp" alt="Gethsemane School of Ministry graduates" loading="lazy"></figure>
     <div class="gsom-copy">
       <span class="label">Gethsemane School of Ministry</span>
       <h2 id="gsom-title">Wave 7 is <em>now enrolling</em></h2>
@@ -1065,7 +1045,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 
 <!-- FOUNDER'S WORD (COZA-style quote band). The quote below is a placeholder: replace with a real word from the Founder -->
 <section class="word" aria-labelledby="word-title">
-  <img class="word-mark" src="img/logo-tree-mark.png" alt="" aria-hidden="true">
+  <img class="word-mark" src="img/logo-tree-mark.webp" alt="" aria-hidden="true">
   <div class="wrap word-wrap">
   <div class="word-inner">
     <span class="label" id="word-title">The mandate · A word from our Founder</span>
@@ -1086,11 +1066,11 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
     <div class="sm-head"><div><span class="label">Sermons</span><h2 class="title">The Word that <em>presses out the oil</em></h2></div><a class="pill line" href="sermons.html">All messages<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
     <div class="sm-carousel" id="sm-carousel">
       <div class="sm-track" id="sm-track">
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-listen.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Series · Part 4</span></span><b>The Doctrine of Work &amp; Working</b><small>Sunday Service</small></a>
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-bibles.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Special service</span></span><b>Worship &amp; Healing Streams</b><small>Gethsemane</small></a>
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/prayer-bowed.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Thursdays</span></span><b>Oil Press</b><small>Prayer and the Word</small></a>
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/worship-standing.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Last Saturday</span></span><b>7 Hours with the Lord</b><small>Tarrying in His presence</small></a>
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/congregation.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Sunday</span></span><b>Sunday Service</b><small>Worship · Word · Prayer</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-listen.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Series · Part 4</span></span><b>The Doctrine of Work &amp; Working</b><small>Sunday Service</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-bibles.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Special service</span></span><b>Worship &amp; Healing Streams</b><small>Gethsemane</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/prayer-bowed.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Thursdays</span></span><b>Oil Press</b><small>Prayer and the Word</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/worship-standing.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Last Saturday</span></span><b>7 Hours with the Lord</b><small>Tarrying in His presence</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/congregation.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Sunday</span></span><b>Sunday Service</b><small>Worship · Word · Prayer</small></a>
       </div>
       <div class="sm-ctrl">
         <button id="sm-prev" aria-label="Previous sermon"><svg aria-hidden="true"><use href="#arrow-l"/></svg></button>
@@ -1136,7 +1116,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   <div class="wrap">
     <div class="faq-wrap">
       <div class="faq-head">
-        <img class="faq-emblem" src="img/logo-emblem.png" alt="Gethsemane emblem: the olive tree with the Witness, the Fire and the Presence" width="560" height="604" loading="lazy">
+        <img class="faq-emblem" src="img/logo-emblem.webp" alt="Gethsemane emblem: the olive tree with the Witness, the Fire and the Presence" width="560" height="604" loading="lazy">
         <span class="label">Get to know us</span>
         <h2 class="title">Questions about <em>Gethsemane</em></h2>
         <p class="sub">Who we are, how the church is organised, and how you can be part of it.</p>
@@ -1171,8 +1151,8 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
       <div class="phone">
         <div class="ph-notch"></div>
         <div class="ph-screen">
-          <div class="ph-top"><img src="img/logo-tree-mark.png" alt=""><b>Gethsemane</b></div>
-          <div class="ph-hero"><img src="img/worship.jpg" alt=""><span>Live · Sunday Service</span></div>
+          <div class="ph-top"><img src="img/logo-tree-mark.webp" alt=""><b>Gethsemane</b></div>
+          <div class="ph-hero"><img src="img/worship.webp" alt=""><span>Live · Sunday Service</span></div>
           <div class="ph-card"><i></i><div><b>Daily Prayer</b><small>Today · 12:00 noon</small></div></div>
           <div class="ph-card"><i class="o"></i><div><b>Oil Press</b><small>Thursday · 5:00 PM</small></div></div>
           <div class="ph-row"><span></span><span></span><span></span></div>
@@ -1208,7 +1188,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
       </div>
     </div>
     <div class="ways"><span>Bank transfer</span><span>In person on Sundays</span></div>
-    <a class="pill light" href="img/giving-banner.jpg" download="GKNI-tithes-and-offering.jpg">Save the giving card<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    <a class="pill light" href="img/giving-banner.webp" download="GKNI-tithes-and-offering.jpg">Save the giving card<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   </div>
 </section>
 
@@ -1293,46 +1273,11 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 <aside class="welcome" id="welcome" aria-label="Plan a visit">
   <button class="x" id="welcome-x" aria-label="Close"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1 1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
   <p>We’d love to welcome you this Sunday.</p>
-  <a class="pill dark" href="#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.png" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  <a class="pill dark" href="#visit" style="background:#1F201C"><span class="avatar" aria-hidden="true"><img src="img/logo-olive-mark.webp" alt=""></span><span style="flex:1">Plan a visit</span><span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   <a class="pill ghost" href="#visit">Send a prayer request<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
 </aside>
 
 <script>
-/* Loader: count up while images load, then spiral the photos out and open onto the hero */
-(function(){
-  var L=document.getElementById('loader'); if(!L) return;
-  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var doc=document.documentElement; doc.classList.add('loading');
-  function done(){ doc.classList.remove('loading'); L.classList.add('out'); window.__heroStart=performance.now(); setTimeout(function(){ L.remove(); },900); }
-  if(reduce){ done(); return; }
-  var imgs=Array.prototype.slice.call(L.querySelectorAll('.ld-spiral img')), n=imgs.length;
-  var bar=document.getElementById('ld-bar'), num=document.getElementById('ld-num'), center=document.getElementById('ld-center');
-  var t0=performance.now(), loaded=false, LOAD=1300, SPIN=1900;
-  window.addEventListener('load',function(){ loaded=true; });
-  setTimeout(function(){ loaded=true; },3500);
-  var spinStart=null;
-  function c01(v){return v<0?0:v>1?1:v;}
-  function frame(now){
-    var lt=c01((now-t0)/LOAD), shown=loaded?lt:Math.min(lt,.9);
-    bar.style.width=(shown*100)+'%'; num.textContent=Math.round(shown*100);
-    if(shown>=1 && spinStart===null) spinStart=now;
-    if(spinStart!==null){
-      var t=(now-spinStart)/SPIN, vmin=Math.min(innerWidth,innerHeight);
-      center.style.transform='scale('+(1-c01(t*1.6)*.3)+')'; center.style.opacity=1-c01((t-.1)*3);
-      imgs.forEach(function(im,i){
-        var p=c01((t-i*.045)/.8), e=1-Math.pow(1-p,3);
-        var ang=(i/n)*Math.PI*2 + e*Math.PI*1.4;
-        var rad=e*vmin*(.18+i*.035);
-        var out=c01((t-.72)/.28);
-        im.style.opacity=(p>0?Math.min(1,p*4):0)*(1-out);
-        im.style.transform='translate('+(Math.cos(ang)*rad*(1+out*1.4)).toFixed(1)+'px,'+(Math.sin(ang)*rad*(1+out*1.4)).toFixed(1)+'px) rotate('+((ang*57.3)%360*.12+(i%2?-6:6)).toFixed(1)+'deg) scale('+(.35+e*.65+out*.4).toFixed(3)+')';
-      });
-      if(t>=1){ done(); return; }
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
 </script>
 <script>
 (function(){
