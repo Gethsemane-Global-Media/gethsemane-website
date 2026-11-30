@@ -420,7 +420,8 @@ section{padding-block:clamp(90px,12vw,170px)}
 .c-sage{--cbg:#C7CDB6;--cfg:#1F201C;--cq:#3F7800}
 .c-rust{--cbg:#7A4B15;--cfg:#FFFDF9;--cq:#1F201C}
 .c-stone{--cbg:#FBF9F5;--cfg:#1F201C;--cq:#7A4B15}
-@media (max-width:900px){.testi-layout{grid-template-columns:1fr}.testi-side{display:contents}.testi-side>.label{order:1}.testi-side>.title{order:2}.testi-side>.sub{order:3}.deck{order:4;margin-block:10px 6px}.deck-hint{order:5}.deck-ctrl{order:6}.testi-layout{gap:18px}.deck{height:clamp(420px,110vw,470px)}.tc{height:clamp(380px,100vw,420px)}}
+.tc.long blockquote{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.4;letter-spacing:-.01em}
+@media (max-width:900px){.testi-layout{grid-template-columns:1fr}.testi-side{display:contents}.testi-side>.label{order:1}.testi-side>.title{order:2}.testi-side>.sub{order:3}.deck{order:4;margin-block:10px 6px}.deck-hint{order:5}.deck-ctrl{order:6}.testi-layout{gap:18px}.deck{height:clamp(420px,110vw,470px)}.tc{height:clamp(380px,100vw,420px)}.tc blockquote{font-size:1.22rem}.tc.long blockquote{font-size:1rem;line-height:1.42}}
 @media (prefers-reduced-motion:no-preference){.deck.hint .tc:first-child{animation:nudge 1.4s var(--ease) .3s 1}}
 @keyframes nudge{0%,100%{translate:0 0;rotate:0deg}35%{translate:60px 0;rotate:5deg}65%{translate:-10px 0;rotate:-1deg}}
 .share-line{margin-top:clamp(60px,8vw,90px);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;color:var(--muted)}
@@ -1093,16 +1094,14 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
         <div class="deck-ctrl">
           <button id="deck-prev" aria-label="Previous testimony"><svg aria-hidden="true"><use href="#arrow-l"/></svg></button>
           <button id="deck-next" aria-label="Next testimony"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <span class="deck-count" id="deck-count" aria-live="polite">01 / 05</span>
+          <span class="deck-count" id="deck-count" aria-live="polite">01 / 03</span>
         </div>
       </div>
-      <!-- Sample testimonies except the GSOM one: replace with real stories shared with permission -->
+      <!-- Real testimonies shared by members (Elihu, 30 Nov 2026). Add only real stories shared with permission. -->
       <div class="deck" id="deck" tabindex="0" aria-label="Testimonies. Use the left and right arrow keys to move between them.">
-        <figure class="tc c-forest"><div class="top"><span class="chip">Healing &amp; restoration</span><span class="no">01</span></div><span class="qm" aria-hidden="true">“</span><blockquote>I walked into Oil Press one Thursday evening with a broken marriage and no hope left. The church prayed with us for months. This year we renewed our vows at that same altar.</blockquote><figcaption><span class="av">GA</span><span><strong>Grace &amp; Daniel A.</strong><small>Members since 2016</small></span></figcaption></figure>
-        <figure class="tc c-stone"><div class="top"><span class="chip">Found a family</span><span class="no">02</span></div><span class="qm" aria-hidden="true">“</span><blockquote>Someone from the evangelism arm invited me to a Sunday Service. I stayed because, for the first time, someone asked how I was really doing.</blockquote><figcaption><span class="av">TK</span><span><strong>Tobi K.</strong><small>Serves in Evangelism</small></span></figcaption></figure>
-        <figure class="tc c-teal"><div class="top"><span class="chip">Transformation · GSOM</span><span class="no">03</span></div><span class="qm" aria-hidden="true">“</span><blockquote>I’m not the same again as I was earlier this year. My prayer life has been ramped up, and I’ve got a rich understanding of God’s Word. I really thank God for this opportunity.</blockquote><figcaption><span class="av">AO</span><span><strong>Asimana Onyeka</strong><small>Class rep, GSOM Wave 5</small></span></figcaption></figure>
-        <figure class="tc c-sage"><div class="top"><span class="chip">Provision</span><span class="no">04</span></div><span class="qm" aria-hidden="true">“</span><blockquote>When I lost my job, the welfare arm filled my fridge before I even asked. Now I serve with them every month.</blockquote><figcaption><span class="av">MO</span><span><strong>Martha O.</strong><small>Welfare volunteer</small></span></figcaption></figure>
-        <figure class="tc c-rust"><div class="top"><span class="chip">Answered prayer</span><span class="no">05</span></div><span class="qm" aria-hidden="true">“</span><blockquote>I came to 7 Hours with the Lord carrying a request I had prayed about for years. By the next month, God had answered it.</blockquote><figcaption><span class="av">EB</span><span><strong>Esther B.</strong><small>Member</small></span></figcaption></figure>
+        <figure class="tc c-forest long"><div class="top"><span class="chip">Answered prayer · Oil Press</span><span class="no">01</span></div><span class="qm" aria-hidden="true">“</span><blockquote>At last year’s Oil Press, when Prophet Victor asked us to envision how this year would look and begin to speak it, I came burdened and laid down what I wanted the Lord to do for me. Almost all that I asked of Him has been done, except one, which I trust God to settle by the end of IOPC.</blockquote><figcaption><span class="av">BD</span><span><strong>Babadara Damilola Comfort</strong><small>Gethsemane</small></span></figcaption></figure>
+        <figure class="tc c-teal"><div class="top"><span class="chip">Transformation · GSOM</span><span class="no">02</span></div><span class="qm" aria-hidden="true">“</span><blockquote>I’m not the same again as I was earlier this year. My prayer life has been ramped up, and I’ve got a rich understanding of God’s Word. I really thank God for this opportunity.</blockquote><figcaption><span class="av">AO</span><span><strong>Asimana Onyeka</strong><small>Class rep, GSOM Wave 5</small></span></figcaption></figure>
+        <figure class="tc c-rust long"><div class="top"><span class="chip">Transformation</span><span class="no">03</span></div><span class="qm" aria-hidden="true">“</span><blockquote>I was born and raised in a Christian home, but never knew what it meant to really be a Christian until I made up my mind to take the things of God seriously. Since I came to Gethsemane, it has been from transformation to transformation. Understanding who I am, my relevance and where God is taking me has driven my stability and progress.</blockquote><figcaption><span class="av">PC</span><span><strong>Precious Ebubechukwu Chikezie</strong><small>Gethsemane</small></span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -1539,6 +1538,15 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   var dcount=document.getElementById('deck-count');
   var order=Array.prototype.slice.call(deck.querySelectorAll('.tc')), total=order.length;
   var tilts=[0,-4,3.5,-2.5,2];
+  function fit(){
+    order.forEach(function(c){ c.style.height=''; });
+    var base=order[0].offsetHeight, need=base;
+    order.forEach(function(c){ c.style.height='auto'; need=Math.max(need,c.offsetHeight); });
+    order.forEach(function(c){ c.style.height=need+'px'; });
+    deck.style.height=need>base?(need+50)+'px':'';
+  }
+  fit(); var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(fit,150); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   function layout(){
     order.forEach(function(c,i){
       c.style.zIndex=total-i;
