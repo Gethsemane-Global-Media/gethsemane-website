@@ -381,7 +381,7 @@ window.scrollTo(0,0);
   /* Photo upload: Apps Script web app in the GSOM account ("GSOM Wave 7 photo upload").
      It saves the picture in the GSOM Drive folder "GSOM Wave 7 Applicant Photos" and returns the file link,
      which is sent to the Google Form question "Photo" (FORM_FIELDS.photo). */
-  var PHOTO_ENDPOINT='';
+  var PHOTO_ENDPOINT='https://script.google.com/macros/s/AKfycbwMNlB3DDNZ9BC5a_O_fj9Y8Ks40PPPvnFeofuBmAbaKv8WOemfQOp0QQQOygJcmfdX/exec';
   var photoData=null;
   var pIn=document.getElementById('rg-photo'), pPv=document.getElementById('photo-pv');
   function shrink(file,cb){ var img=new Image(), url=URL.createObjectURL(file);
