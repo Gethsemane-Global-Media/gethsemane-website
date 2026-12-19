@@ -228,6 +228,29 @@ section{padding-block:clamp(90px,11vw,150px)}
 .why-head h2{font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:-.05em;font-weight:800}
 .why-head h2 em{color:var(--gold)}
 .why-head p{color:rgba(251,249,245,.75);font-size:1.12rem;max-width:26rem}
+.gh-for{display:block;font-weight:700;color:var(--gold);margin-bottom:6px}
+.who-for{grid-column:1/-1;margin-top:clamp(24px,4vw,40px);padding:clamp(22px,3vw,32px);border-radius:18px;border:1px solid rgba(251,249,245,.14);background:rgba(251,249,245,.04)}
+.who-for h3{margin:0 0 14px;font-size:clamp(1.2rem,2.2vw,1.5rem)}
+.who-for ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.who-for li{padding:8px 14px;border-radius:999px;background:rgba(166,212,90,.12);border:1px solid rgba(166,212,90,.35);font-size:.95rem}
+.who-for p{margin:0;color:rgba(251,249,245,.78)}
+.gh h1.gh-q{font-size:clamp(2.6rem,min(6.4vw,11vh),6.6rem)}
+.tf{background:var(--paper);padding:clamp(70px,10vw,130px) 0}
+.tf .wrap{display:grid;gap:22px}
+.tf .pill{justify-self:start}
+.tf-h{font-size:clamp(2.2rem,5vw,4rem);line-height:.98;letter-spacing:-.04em;margin:0;color:var(--oxblood);max-width:18ch}
+.tf-h em{color:var(--ember);font-style:normal}
+.tf-lead{font-size:1.12rem;max-width:40rem;margin:0;color:#4a4a42}
+.tf-list{list-style:none;margin:12px 0 10px;padding:0;display:grid;gap:12px}
+.tf-list li{display:grid;grid-template-columns:150px 1fr 40px 1fr;gap:18px;align-items:center;background:#fff;border:1px solid #E3DCCD;border-radius:18px;padding:20px 24px}
+.tf-c{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
+.tf-list p{margin:0;display:grid;gap:4px}
+.tf-list small{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#8a8577}
+.tf-from{color:#6b675d;font-style:italic}
+.tf-to{color:var(--oxblood);font-weight:700}
+.tf-to small{color:#3F7800}
+.tf-ar{font-size:1.6rem;color:#3F7800;text-align:center}
+@media (max-width:820px){.tf-list li{grid-template-columns:1fr;gap:10px}.tf-ar{text-align:left;transform:rotate(90deg);width:24px}}
 .why-list{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:w}
 .why-list li{counter-increment:w;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:clamp(22px,3vw,30px);border-radius:18px;background:rgba(251,249,245,.05);border:1px solid rgba(251,249,245,.1);transition:background .4s,transform .6s var(--ease),border-color .4s}
 .why-list li:hover{background:rgba(166,212,90,.09);border-color:rgba(166,212,90,.35);transform:translateX(6px)}
@@ -511,10 +534,10 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 <section class="gh" id="ghero" aria-label="Welcome">
   <div class="gh-bg" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/gsom/graduates-m.webp"><img src="img/gsom/graduates.webp" alt="" fetchpriority="high"></picture></div>
   <div class="wrap gh-in">
-    <span class="gh-tag"><i aria-hidden="true"></i>Wave 7 · Now enrolling</span>
-    <h1><span class="ln"><span>Welcome to</span></span><span class="ln"><span>Gethsemane</span></span><span class="ln"><span><em>School of Ministry</em></span></span></h1>
+    <span class="gh-tag"><i aria-hidden="true"></i>Gethsemane School of Ministry</span>
+    <h1 class="gh-q"><span class="ln"><span>Hungry for God,</span></span><span class="ln"><span>but unsure of</span></span><span class="ln"><span>your <em>purpose?</em></span></span></h1>
     <div class="gh-row">
-      <p class="gh-lede">An 8-month discipleship training program equipping a younger generation with the ancient wisdom of the Kingdom.</p>
+      <p class="gh-lede"><b class="gh-for">For every believer, not just the pulpit.</b> An 8-month discipleship program equipping a younger generation: students, corpers, young workers and church members. No title or spiritual rank needed, only a hunger for God.</p>
       <div class="gh-actions">
         <a class="pill gold" href="register.html">Apply for Wave 7<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
         <a class="pill ghostw" href="#courses">See the courses<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
@@ -530,6 +553,16 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <div class="cd-u"><b id="cd-s"><span>--</span></b><small>Secs</small></div>
     </div>
     <a href="#" id="cd-cal" class="cd-cal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Add to calendar</a>
+  </div>
+</section>
+
+<section class="tf" id="transformation" aria-labelledby="tf-h">
+  <div class="wrap">
+    <span class="label">Does this sound like you?</span>
+    <h2 class="tf-h" id="tf-h">From where you are <em>to who God made you to be</em></h2>
+    <p class="tf-lead">Some of our students are called to the pulpit. Many are called to serve God at work, at home, in business and in church. All of them want more of God. In 8 months, here is what changes.</p>
+    <ol class="tf-list"><li><span class="tf-c">Pneumatology</span><p class="tf-from"><small>Before</small>“I’m saved, but I feel spiritually dry and powerless.”</p><span class="tf-ar" aria-hidden="true">→</span><p class="tf-to"><small>After GSOM</small>You hear God’s voice and walk in His power every day.</p></li><li><span class="tf-c">Self Discovery</span><p class="tf-from"><small>Before</small>“I don’t really know who I am, so I keep comparing myself with others.”</p><span class="tf-ar" aria-hidden="true">→</span><p class="tf-to"><small>After GSOM</small>You know who God made you to be, and you live it with confidence.</p></li><li><span class="tf-c">Ministry</span><p class="tf-from"><small>Before</small>“I want to serve God, but I don’t know where I fit.”</p><span class="tf-ar" aria-hidden="true">→</span><p class="tf-to"><small>After GSOM</small>You find your place and serve with clarity: at home, at work and in church.</p></li><li><span class="tf-c">Leadership</span><p class="tf-from"><small>Before</small>“I have a role, but people don’t really follow me.”</p><span class="tf-ar" aria-hidden="true">→</span><p class="tf-to"><small>After GSOM</small>You lead people by character and example, not by force.</p></li><li><span class="tf-c">Finance</span><p class="tf-from"><small>Before</small>“Money is always tight, and I’m unsure how God sees wealth.”</p><span class="tf-ar" aria-hidden="true">→</span><p class="tf-to"><small>After GSOM</small>You manage and grow what you have with God’s wisdom.</p></li></ol>
+    <a class="pill gold" href="register.html">Start your transformation<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   </div>
 </section>
 
@@ -558,7 +591,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
     <div class="why-head">
       <span class="label">Who GSOM is for</span>
       <h2 id="why-h">Why <em>GSOM?</em></h2>
-      <p>This school exists to disciple people who are hungry for more of God and ready to be shaped by Him.</p>
+      <p>You don’t need a title, a pulpit or a spiritual rank. This school exists to disciple people who are hungry for more of God and ready to be shaped by Him.</p>
       <a class="pill gold" href="register.html" style="justify-self:start">Apply for Wave 7<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
     </div>
     <ol class="why-list">
@@ -567,6 +600,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <li><div><h3>Be effective everywhere</h3><p>For those who want to be effective in the Kingdom, in their secular work and in the world.</p></div></li>
       <li><div><h3>Reveal Jesus</h3><p>For those committed to seeing Jesus revealed and glorified in and through their lives.</p></div></li>
     </ol>
+    <div class="who-for"><h3>People like you study at GSOM</h3><ul><li>Students &amp; corpers</li><li>Workers &amp; civil servants</li><li>Traders &amp; business owners</li><li>Artisans &amp; creatives</li><li>Parents &amp; homemakers</li><li>Choir, ushers &amp; church workers</li><li>New believers</li><li>Pastors &amp; ministers too</li></ul><p>In GSOM, <b>ministry means Kingdom service</b>: doing what God wants you to do, wherever He has placed you.</p></div>
   </div>
 </section>
 
@@ -662,7 +696,8 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
       <p>Still unsure? Ask in the Wave 7 WhatsApp group after you register, or contact us at gsom.gkni@gmail.com or +234 703 105 1140.</p>
     </div>
     <div class="faq">
-      <details open><summary>How do I join GSOM?<i aria-hidden="true"></i></summary><div class="ans"><p>Register on this website. As soon as you submit, we email you your <b>interview date and a Google Meet link</b>, and you can join the Wave 7 applicants’ WhatsApp group straight away.</p></div></details>
+      <details open><summary>Is GSOM only for pastors and ministers?<i aria-hidden="true"></i></summary><div class="ans"><p><b>No. GSOM is for every believer.</b> In GSOM, ministry simply means Kingdom service: doing what God wants you to do, wherever He has placed you, at home, at work, in school or in church.</p><p>You don’t need a title, a church position, a spiritual rank or any Bible school before. People called to pulpit ministry study here alongside students, workers, traders, parents and new believers. If you are hungry for more of God and ready to be shaped by Him, GSOM is for you.</p></div></details>
+      <details><summary>How do I join GSOM?<i aria-hidden="true"></i></summary><div class="ans"><p>Register on this website. As soon as you submit, we email you your <b>interview date and a Google Meet link</b>, and you can join the Wave 7 applicants’ WhatsApp group straight away.</p></div></details>
       <details><summary>What happens at the interview?<i aria-hidden="true"></i></summary><div class="ans"><p>A short, friendly conversation of about 15 minutes on Google Meet. We want to hear your story, your walk with God and why you want to join. Applicants who pass the interview receive an <b>admission letter</b>.</p></div></details>
       <details><summary>Does GSOM cost anything?<i aria-hidden="true"></i></summary><div class="ans"><p><b>Tuition is free.</b> There is an administrative fee that helps the program run well: <b>₦30,000 for Online</b> students or <b>₦25,000 for Onsite</b> students at Fed Poly, Bida.</p><p>We explain it at your interview, and your admission letter gives the details and a link to pay on the <b>GSOM learning platform</b>, where it can be spread over three monthly instalments. Nothing is paid when you register, and GSOM never asks you to pay into a personal account.</p></div></details>
       <details><summary>Should I choose online or onsite?<i aria-hidden="true"></i></summary><div class="ans"><p><b>If you live in Bida, you must attend onsite</b>, opposite Fed Poly, off Doko Road, Bida. Online classes are strictly for students who live outside Bida.</p></div></details>
