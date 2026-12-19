@@ -126,6 +126,17 @@ section{padding-block:clamp(90px,11vw,150px)}
 .reg-done p{color:var(--muted)}
 .reg-done .done-spam{font-size:.9rem;margin-top:-8px}
 .field .hint{font-size:.85rem;color:var(--muted)}
+.photo-pick{display:flex;gap:16px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .2s,background .2s}
+.field label.photo-pick{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:inherit}
+.photo-pick:hover,.photo-pick:focus-within{border-color:var(--ember);background:#FFFDF8}
+.photo-pick input{position:absolute;width:1px;height:1px;opacity:0}
+.photo-pv{width:84px;height:84px;flex:none;border-radius:50%;background:var(--sand) center/cover no-repeat;display:grid;place-items:center;color:var(--muted);border:2px solid var(--white);box-shadow:0 0 0 1px var(--line)}
+.photo-pv svg{width:34px;height:34px}
+.photo-pv.has svg{display:none}
+.photo-tx b{display:block;color:var(--ink);font-size:.98rem}
+.photo-tx span{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.photo-tx .pill-s{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--oxblood);color:var(--white);font-size:.8rem;font-weight:600}
+.field.bad .photo-pick{border-color:#C0392B}
 .check a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .next-steps{list-style:none;counter-reset:st;margin:8px 0 0;padding:0;display:grid;gap:12px;width:100%;border-top:1px solid var(--line);padding-top:18px}
 .next-steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
@@ -288,6 +299,14 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
         <div class="field"><label for="rg-gender">Gender</label><select id="rg-gender" name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
       </div>
       <div class="field"><label for="rg-city">City / location</label><input id="rg-city" name="location" autocomplete="address-level2"></div>
+      <div class="field" id="f-photo"><span class="lbl" style="font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Your photo *</span>
+        <label class="photo-pick" for="rg-photo">
+          <input id="rg-photo" type="file" accept="image/*">
+          <span class="photo-pv" id="photo-pv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg></span>
+          <span class="photo-tx"><b id="photo-t">Add a clear photo of your face</b><span id="photo-s">Passport style: face the camera, good light, no sunglasses. Take one now or pick from your gallery.</span><span class="pill-s" id="photo-btn">Choose photo</span></span>
+        </label>
+        <small class="err" id="err-photo">Please add a photo of yourself. Use a JPG or PNG picture.</small>
+      </div>
 
       <fieldset class="opt-set" id="fs-mode">
         <legend>Attendance mode * <small>Choose one</small></legend>
@@ -316,6 +335,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
           <li data-k="name">Full name</li>
           <li data-k="phone">Phone / WhatsApp number</li>
           <li data-k="email">A valid email address</li>
+          <li data-k="photo">Your photo</li>
           <li data-k="mode">Attendance mode</li>
           <li data-k="avail">When you are free for the interview</li>
           <li data-k="iv">Tick: I understand I will be interviewed</li>
@@ -357,7 +377,29 @@ window.scrollTo(0,0);
   if(WHATSAPP_GROUP){ document.getElementById('wa-btn').href=WHATSAPP_GROUP; document.getElementById('wa-t').textContent='Join the Wave 7 WhatsApp group'; }
   var FORM_FIELDS={name:'285079806',phone:'1064544118',email:'8528009',gender:'1111380531',location:'1818690678',
     mode:'953278658',church:'58809244',
-    reason:'1957100679',interview_availability:'1288723702'};
+    reason:'1957100679',interview_availability:'1288723702',photo:'133001706'};
+  /* Photo upload: Apps Script web app in the GSOM account ("GSOM Wave 7 photo upload").
+     It saves the picture in the GSOM Drive folder "GSOM Wave 7 Applicant Photos" and returns the file link,
+     which is sent to the Google Form question "Photo" (FORM_FIELDS.photo). */
+  var PHOTO_ENDPOINT='https://script.google.com/macros/s/AKfycbwMNlB3DDNZ9BC5a_O_fj9Y8Ks40PPPvnFeofuBmAbaKv8WOemfQOp0QQQOygJcmfdX/exec';
+  var photoData=null;
+  var pIn=document.getElementById('rg-photo'), pPv=document.getElementById('photo-pv');
+  function shrink(file,cb){ var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){ var M=900, w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1,M/Math.max(w,h));
+      var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg',.85)); };
+    img.onerror=function(){ URL.revokeObjectURL(url); cb(null); }; img.src=url; }
+  pIn.addEventListener('change',function(){ var f=pIn.files&&pIn.files[0]; photoData=null; pPv.classList.remove('has'); pPv.style.backgroundImage='';
+    if(!f){ check(); return; }
+    document.getElementById('photo-t').textContent='Preparing your photo…';
+    shrink(f,function(d){ var fld=document.getElementById('f-photo');
+      if(!d){ fld.classList.add('bad'); document.getElementById('photo-t').textContent='Add a clear photo of your face'; check(); return; }
+      photoData=d; fld.classList.remove('bad'); pPv.style.backgroundImage='url('+d+')'; pPv.classList.add('has');
+      document.getElementById('photo-t').textContent='Photo added'; document.getElementById('photo-s').textContent='Looks good? You can change it before you submit.';
+      document.getElementById('photo-btn').textContent='Change photo'; check(); }); });
+  function uploadPhoto(data,tries){ return fetch(PHOTO_ENDPOINT,{method:'POST',body:JSON.stringify({name:data.name,email:data.email,phone:data.phone,image:photoData})})
+      .then(function(r){ return r.json(); }).then(function(j){ if(!j.ok) throw new Error(j.error||'upload'); return j.url; })
+      .catch(function(e){ if(tries>0) return uploadPhoto(data,tries-1); return 'Photo upload failed, ask on WhatsApp'; }); }
   function updFee(){ document.querySelectorAll('.opt-set').forEach(function(fs){ if(fs.querySelector('input:checked')) fs.classList.remove('bad'); }); }
   document.querySelectorAll('input[name=mode]').forEach(function(r){ r.addEventListener('change',updFee); });
   var form=document.getElementById('reg-form'), done=document.getElementById('reg-done'), note=document.getElementById('reg-note');
@@ -367,6 +409,7 @@ window.scrollTo(0,0);
     name:!!document.getElementById('rg-name').value.trim(),
     phone:document.getElementById('rg-phone').value.replace(/\D/g,'').length>=7,
     email:EMAIL_RE.test(document.getElementById('rg-email').value.trim()),
+    photo:!!photoData,
     mode:!!form.querySelector('input[name=mode]:checked'),
     avail:!!document.getElementById('rg-avail').value,
     iv:document.getElementById('rg-iv').checked,
@@ -390,7 +433,8 @@ window.scrollTo(0,0);
     if(!mode){ ok=false; first=first||form.querySelector('input[name=mode]'); }
     var iv=document.getElementById('rg-iv');
     var agree=document.getElementById('rg-agree');
-    if(!ok){ note.hidden=false; note.textContent='Please fill in your name, phone, a valid email, your attendance mode and when you are free for the interview.'; first.focus(); return; }
+    if(!photoData){ document.getElementById('f-photo').classList.add('bad'); ok=false; first=first||pIn; }
+    if(!ok){ note.hidden=false; note.textContent='Please fill in your name, phone, a valid email, your photo, your attendance mode and when you are free for the interview.'; first.focus(); return; }
     if(!iv.checked){ note.hidden=false; note.textContent='Please confirm you understand you will be scheduled for an interview.'; iv.focus(); return; }
     if(!agree.checked){ note.hidden=false; note.textContent='Please agree to the terms and conditions to continue.'; agree.focus(); return; }
     var data={}; Array.prototype.forEach.call(form.elements,function(el){ if(el.name && (el.type!=='radio'||el.checked)) data[el.name]=el.value.trim(); });
@@ -398,9 +442,11 @@ window.scrollTo(0,0);
     function welcome(){ try{ sessionStorage.setItem('gsomReg',JSON.stringify({first:data.name.split(' ')[0],email:data.email})); }catch(x){} location.href='welcome.html'; }
     function success(msg){ form.hidden=true; done.hidden=false; document.getElementById('reg-done-msg').textContent=msg; form.reset(); updFee(); window.scrollTo({top:0,behavior:'smooth'}); }
     if(!FORM_ENDPOINT){ document.getElementById('reg-done-title').textContent='Form preview'; success('Thank you, '+data.name.split(' ')[0]+'. Your interview would be scheduled next. (Preview: this form is not connected to the GSOM inbox yet, so no email was sent.)'); return; }
-    btn.disabled=true; note.hidden=false; note.textContent='Sending…';
-    var body=new URLSearchParams(); Object.keys(FORM_FIELDS).forEach(function(k){ if(data[k]) body.append('entry.'+FORM_FIELDS[k],data[k]); });
-    fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:body})
+    btn.disabled=true; note.hidden=false; note.textContent=PHOTO_ENDPOINT?'Uploading your photo…':'Sending…';
+    (PHOTO_ENDPOINT?uploadPhoto(data,1):Promise.resolve('')).then(function(photoUrl){
+      if(photoUrl) data.photo=photoUrl; note.textContent='Sending…';
+      var body=new URLSearchParams(); Object.keys(FORM_FIELDS).forEach(function(k){ if(data[k]&&FORM_FIELDS[k]) body.append('entry.'+FORM_FIELDS[k],data[k]); });
+      return fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:body}); })
       .then(function(){ welcome(); })
       .catch(function(){ note.textContent='We could not send your registration. Please check your connection and try again, or email gsom.gkni@gmail.com.'; })
       .then(function(){ btn.disabled=false; });
