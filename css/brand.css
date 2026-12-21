@@ -47,9 +47,8 @@ body{font-family:"Rubik","Segoe UI",Arial,sans-serif}
 /* Logos */
 /* White logo file over photos, in place of recolouring the full-colour logo with a CSS filter */
 .site-header.onphoto .logo-h{filter:none;content:url(../img/logo-horizontal-bw.webp)}
-/* Horizontal logo never below its 180px minimum width */
-.logo-h{min-width:180px}
-@media (max-width:560px){.logo-h{height:46px}}
+/* Horizontal logo never below its 180px minimum width (phones) */
+@media (max-width:560px){.logo-h{width:180px;height:auto}}
 /* Footer: the real logo file instead of the name typed out */
 .foot-logo{display:block;width:clamp(200px,22vw,260px);height:auto;margin-bottom:4px}
 /* FAQ: the main GKNI badge in place of the round emblem */
