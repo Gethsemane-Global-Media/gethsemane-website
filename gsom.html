@@ -95,7 +95,7 @@ section{padding-block:clamp(90px,11vw,150px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:40px;height:auto}
-.nav-logo{width:auto!important;height:62px!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.nav-logo{width:auto!important;height:62px!important}
 @media (max-width:620px){.nav-logo{height:52px!important}}
 .brand b{font-family:var(--f-display);font-weight:500;font-size:1.5rem;letter-spacing:-.02em;line-height:1}
 .brand small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:4px}
@@ -468,6 +468,7 @@ section.gh{padding:0!important}
   .cd-cal{padding:8px 12px;font-size:.82rem}
 }
 </style>
+<link rel="stylesheet" href="css/brand.css">
 </head>
 <body>
 <style id="pt-style">
@@ -935,7 +936,7 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
     if(ms===0){ var l=document.querySelector('.cd-live span'); if(l) l.textContent='Wave 7 registration has closed'; } }
   tick(true); setInterval(tick,1000);
   var cal=document.getElementById('cd-cal');
-  if(cal){ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GSOM//Wave 7//EN','BEGIN:VEVENT','UID:gsom-wave7-registration-2027@gethsemanegroup.org','DTSTAMP:20261126T000000Z','DTSTART;VALUE=DATE:20270130','DTEND;VALUE=DATE:20270131','SUMMARY:GSOM Wave 7 registration closes','DESCRIPTION:Gethsemane School of Ministry - last day to register for Wave 7. Classes start right after.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  if(cal){ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GSOM//Wave 7//EN','BEGIN:VEVENT','UID:gsom-wave7-registration-2027@gethsemaneglobal.org','DTSTAMP:20261126T000000Z','DTSTART;VALUE=DATE:20270130','DTEND;VALUE=DATE:20270131','SUMMARY:GSOM Wave 7 registration closes','DESCRIPTION:Gethsemane School of Ministry - last day to register for Wave 7. Classes start right after.','END:VEVENT','END:VCALENDAR'].join('\r\n');
     cal.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); cal.setAttribute('download','gsom-wave-7-registration.ics'); }
 })();
 </script>

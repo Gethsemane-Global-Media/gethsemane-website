@@ -1,0 +1,55 @@
+/* Brand alignment with the GKNI brand guide (Gethsemane Global design system).
+   Loaded after each page's own styles so it overrides them in one place.
+   Tokens: gethsemane-green #3F7800 (primary, the site's olive green), gethsemane-brown #784814 (secondary), root-brown #64381C, leaf-green #306800, oil-gold #F8D058,
+   ink #2B1E12, ink-muted #5E5040, rule #D9C9AD, surface-warm #FBF7EC, night surface #1E160E.
+   Type: Montserrat (display), Rubik (text), EB Garamond italic (Scripture). */
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(../fonts/ebgaramond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(../fonts/ebgaramond-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/rubik-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/rubik-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{
+  /* church pages */
+  --paper:#FBF7EC;
+  --paper-2:#F3EAD8;
+  --ink:#2B1E12;
+  --muted:#5E5040;
+  --line:#D9C9AD;
+  --olive:#3F7800; /* gethsemane-green: the primary brand colour */
+  --rust:#784814;
+  --night:#1E160E;
+  --lime:#F8D058;
+  /* GSOM, register and terms pages */
+  --ember:#784814;
+  --gold:#F8D058;
+  /* welcome page */
+  --brown:#784814;
+  --green:#306800;
+  /* text face */
+  --f-body:"Rubik","Segoe UI",Arial,sans-serif;
+}
+body{font-family:"Rubik","Segoe UI",Arial,sans-serif}
+
+/* Headings: Montserrat, heavy, no negative tracking (h1/title 800, h2/h3 700) */
+:is(h1):not(#_){font-weight:800;letter-spacing:.01em}
+:is(h2,h3):not(#_){font-weight:700;letter-spacing:0}
+
+/* Eyebrows and labels: Montserrat 700, caps, wide tracking, ink-muted (passes 4.5:1) */
+.label{font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.2em}
+
+/* Focus ring: gethsemane-green */
+:focus-visible{outline-color:#3F7800}
+
+/* Scripture: EB Garamond italic, reference in caps with the version */
+.scripture:not(#_){font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.4}
+.scripture .scripture-ref:not(#_){font-family:"Rubik","Segoe UI",Arial,sans-serif;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;color:#3F7800}
+
+/* Logos */
+/* White logo file over photos, in place of recolouring the full-colour logo with a CSS filter */
+.site-header.onphoto .logo-h{filter:none;content:url(../img/logo-horizontal-bw.webp)}
+/* Horizontal logo never below its 180px minimum width (phones) */
+@media (max-width:560px){.logo-h{width:180px;height:auto}}
+/* Footer: the real logo file instead of the name typed out */
+.foot-logo{display:block;width:clamp(200px,22vw,260px);height:auto;margin-bottom:4px}
+/* FAQ: the main GKNI badge in place of the round emblem */
+.faq-emblem.faq-badge{width:clamp(170px,17vw,230px)}
