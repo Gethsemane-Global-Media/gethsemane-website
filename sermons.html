@@ -1304,9 +1304,10 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
     if(/gsom|school/.test(k)) return 'img/gsom/about.webp';
     if(/sunday|experience/.test(k)) return 'img/congregation.webp';
     return 'img/word-listen.webp'; }
+  function part(p){ p=String(p||'').trim(); if(!p) return ''; if(/^\d+$/.test(p)) return 'Part '+p; var m=/^PT\s*(\d+)$/i.exec(p); return m?'Part '+m[1]:p; }
   function map(r){ var yt=safe(r.youtube_video_url), tg=safe(r.telegram_audio_url), id=ytId(yt);
-    return { t:r.title||'Untitled message', s:r.series&&r.series.title?r.series.title:(r.series_part||''), topic:short(r.service_type),
-      d:(r.date_preached||'').slice(0,10), sp:r.speaker||'', dur:r.duration||'', url:yt||tg, kind:yt?'Watch':(tg?'Listen':''),
+    return { t:r.title||'Untitled message', s:r.series&&r.series.title?r.series.title:part(r.series_part), topic:short(r.service_type),
+      d:(r.date_preached||'').slice(0,10), sp:r.speaker||'', dur:String(r.duration||'').replace(/["']/g,'').trim(), url:yt||tg, kind:yt?'Watch':(tg?'Listen':''),
       img:safe(r.thumbnail_url)||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':pic(r)) }; }
   function buildTabs(){ tabs.innerHTML='';
     var topics=['All'].concat(Array.from(new Set(SERMONS.map(function(x){return x.topic;}))).sort());
