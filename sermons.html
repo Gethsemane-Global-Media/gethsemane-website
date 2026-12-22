@@ -54,6 +54,11 @@ main > section.page-intro + section{padding-top:calc(var(--sec)*.5)!important}
 @media (max-width:760px){:root{--sec:76px}main > section.word .wrap{padding-block:0 var(--sec)}}
 
 @media (max-width:760px){.welcome{display:none!important}}
+
+.sr-card{text-decoration:none;color:inherit}
+.sr-card small .sr-kind{color:var(--olive);font-weight:600}
+.sr-app{margin-top:clamp(40px,6vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.sr-app p{color:var(--muted);max-width:34rem}
 </style></head><body>
 <style id="pt-style">
 .pt-curtain{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#F3EEE6;transform:translateY(0);transition:transform .7s cubic-bezier(.76,0,.24,1);pointer-events:none}
@@ -846,7 +851,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 </div>
 
 <main id="top">
-<section class="page-intro sr-intro"><div class="wrap"><span class="label">Sermons</span><h1>The Word that <em>presses out the oil</em></h1><p>Messages from Sunday Service, Oil Press, 7 Hours with the Lord and special meetings. Search by title, filter by topic, or look up a date.</p></div></section>
+<section class="page-intro sr-intro"><div class="wrap"><span class="label">Sermons</span><h1>The Word that <em>presses out the oil</em></h1><p>Every message from Sunday Service, Oil Press, 7 Hours with the Lord and special meetings, straight from the Gethsemane message library. Search by title or speaker, filter by service, or look up a date.</p></div></section>
 
 <section class="sr" aria-label="Sermon library">
   <div class="wrap">
@@ -866,7 +871,9 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
     <div class="sr-meta"><span id="sr-count" aria-live="polite"></span><button class="sr-clear" id="sr-clear" type="button" hidden>Clear filters</button></div>
     <div class="sr-grid" id="sr-grid"></div>
     <div class="sr-empty" id="sr-empty" hidden><h3>No sermons match</h3><p>Try another word, a different topic, or widen the dates.</p><button class="pill dark" type="button" id="sr-reset">Show all sermons<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
-    <p class="sr-note">Sample library: replace these entries with your real messages and video links.</p>
+    <div class="sr-empty" id="sr-loading"><h3>Loading the message library…</h3></div>
+    <div class="sr-empty" id="sr-failed" hidden><h3>The message library couldn’t load just now</h3><p>Please try again in a moment, or open the full library in the Gethsemane app.</p></div>
+    <div class="sr-app"><p>Listen with notes, track what you’ve heard and pick up where you left off in the Gethsemane app.</p><a class="pill dark" href="https://app.gethsemaneglobal.org/#/sermons" target="_blank" rel="noopener">Open the library in the app<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
   </div>
 </section>
 <div class="sr-toast" id="sr-toast" role="status" hidden></div>
@@ -1279,33 +1286,38 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 </script>
 
 <script>
-/* Sermon library. SAMPLE DATA: replace with real messages (title, series, topic, date YYYY-MM-DD, speaker, image, video URL). */
+/* Sermon library: live from the Rooted message library, the same source the Gethsemane app (app.gethsemaneglobal.org) uses. */
 (function(){
-  var SERMONS=[
-    {t:'The Doctrine of Work & Working (Part 4)',s:'The Doctrine of Work & Working',topic:'Wisdom',d:'2026-10-25',sp:'Apostle David Dauda',img:'img/word-listen.webp',dur:'1:12:40',url:''},
-    {t:'The Doctrine of Work & Working (Part 3)',s:'The Doctrine of Work & Working',topic:'Wisdom',d:'2026-10-18',sp:'Apostle David Dauda',img:'img/service.webp',dur:'1:05:12',url:''},
-    {t:'Worship & Healing Streams',s:'Special service',topic:'Worship',d:'2026-10-11',sp:'Apostle David Dauda',img:'img/word-bibles.webp',dur:'2:01:33',url:''},
-    {t:'Pressed, Not Crushed',s:'Oil Press',topic:'Prayer',d:'2026-10-09',sp:'Apostle David Dauda',img:'img/prayer-bowed.webp',dur:'58:20',url:''},
-    {t:'Faith That Speaks',s:'Sunday Service',topic:'Faith',d:'2026-10-04',sp:'Apostle David Dauda',img:'img/congregation.webp',dur:'1:08:44',url:''},
-    {t:'Tarrying Until the Fire Falls',s:'7 Hours with the Lord',topic:'Holy Spirit',d:'2026-09-26',sp:'Apostle David Dauda',img:'img/worship-standing.webp',dur:'3:40:05',url:''},
-    {t:'The Wisdom of the Fathers',s:'Sunday Service',topic:'Wisdom',d:'2026-09-20',sp:'Apostle David Dauda',img:'img/word.webp',dur:'1:02:18',url:''},
-    {t:'Watch and Pray',s:'Oil Press',topic:'Prayer',d:'2026-09-17',sp:'Apostle David Dauda',img:'img/prayer.webp',dur:'1:15:00',url:''},
-    {t:'Walking by Faith, Not by Sight',s:'Sunday Service',topic:'Faith',d:'2026-09-06',sp:'Apostle David Dauda',img:'img/worship.webp',dur:'59:47',url:''},
-    {t:'Servant Leadership in the Kingdom',s:'GSOM',topic:'Leadership',d:'2026-08-30',sp:'Apostle David Dauda',img:'img/gsom/about.webp',dur:'1:21:10',url:''},
-    {t:'Intimacy with the Holy Spirit',s:'GSOM · Pneumatology',topic:'Holy Spirit',d:'2026-08-23',sp:'Apostle David Dauda',img:'img/gsom/bannervid.webp',dur:'1:33:52',url:''},
-    {t:'The Witness, the Fire, the Presence',s:'Sunday Service',topic:'Kingdom',d:'2026-08-16',sp:'Apostle David Dauda',img:'img/congregation.webp',dur:'1:10:26',url:''}
-  ];
+  var API='https://rooted.gethsemaneglobal.org/api/v1/sermons?per_page=1000';
+  var SERMONS=[];
   var q=document.getElementById('sr-q'), from=document.getElementById('sr-from'), to=document.getElementById('sr-to'), sort=document.getElementById('sr-sort');
   var grid=document.getElementById('sr-grid'), empty=document.getElementById('sr-empty'), count=document.getElementById('sr-count'), clear=document.getElementById('sr-clear'), tabs=document.getElementById('sr-tabs');
+  var loading=document.getElementById('sr-loading'), failed=document.getElementById('sr-failed');
   var topic='All', MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var topics=['All'].concat(Array.from(new Set(SERMONS.map(function(x){return x.topic;}))).sort());
-  topics.forEach(function(tp){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',tp==='All'?'true':'false');
-    var n=tp==='All'?SERMONS.length:SERMONS.filter(function(x){return x.topic===tp;}).length;
-    b.innerHTML=''; b.appendChild(document.createTextNode(tp)); var sp=document.createElement('span'); sp.textContent=n; b.appendChild(sp);
-    b.addEventListener('click',function(){ topic=tp; Array.prototype.forEach.call(tabs.children,function(c){ c.setAttribute('aria-selected',c===b?'true':'false'); }); render(); });
-    tabs.appendChild(b); });
-  function fmt(d){ var p=d.split('-'); return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]; }
-  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function safe(u){ return (typeof u==='string' && /^https:\/\//i.test(u)) ? u : ''; }
+  function ytId(u){ var m=/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/.exec(u||''); return m?m[1]:''; }
+  function short(t){ return String(t||'Message').replace(/\s*\(.*?\)\s*/g,' ').trim(); }
+  function pic(x){ var k=(x.service_type||'').toLowerCase();
+    if(/oil press/.test(k)) return 'img/prayer-bowed.webp';
+    if(/7 hours|tarry/.test(k)) return 'img/worship-standing.webp';
+    if(/healing|miracle|special|conference|iopc/.test(k)) return 'img/word-bibles.webp';
+    if(/gsom|school/.test(k)) return 'img/gsom/about.webp';
+    if(/sunday|experience/.test(k)) return 'img/congregation.webp';
+    return 'img/word-listen.webp'; }
+  function map(r){ var yt=safe(r.youtube_video_url), tg=safe(r.telegram_audio_url), id=ytId(yt);
+    return { t:r.title||'Untitled message', s:r.series&&r.series.title?r.series.title:(r.series_part||''), topic:short(r.service_type),
+      d:(r.date_preached||'').slice(0,10), sp:r.speaker||'', dur:r.duration||'', url:yt||tg, kind:yt?'Watch':(tg?'Listen':''),
+      img:safe(r.thumbnail_url)||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':pic(r)) }; }
+  function buildTabs(){ tabs.innerHTML='';
+    var topics=['All'].concat(Array.from(new Set(SERMONS.map(function(x){return x.topic;}))).sort());
+    topics.forEach(function(tp){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',tp===topic?'true':'false');
+      var n=tp==='All'?SERMONS.length:SERMONS.filter(function(x){return x.topic===tp;}).length;
+      b.appendChild(document.createTextNode(tp)); var sp=document.createElement('span'); sp.textContent=n; b.appendChild(sp);
+      b.addEventListener('click',function(){ topic=tp; Array.prototype.forEach.call(tabs.children,function(c){ c.setAttribute('aria-selected',c===b?'true':'false'); }); render(); });
+      tabs.appendChild(b); });
+    return topics; }
+  function fmt(d){ if(!d) return ''; var p=d.split('-'); return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function hl(s,term){ var e=esc(s); if(!term) return e; var i=s.toLowerCase().indexOf(term); if(i<0) return e; return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+term.length))+'</mark>'+esc(s.slice(i+term.length)); }
   function render(){
     var term=q.value.trim().toLowerCase(), f=from.value, tt=to.value;
@@ -1316,21 +1328,25 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
       return true; });
     list.sort(function(a,b){ return sort.value==='old'? (a.d<b.d?-1:1) : (a.d<b.d?1:-1); });
     grid.innerHTML='';
-    list.forEach(function(x,i){ var c=document.createElement('button'); c.type='button'; c.className='sr-card'; c.style.animationDelay=Math.min(i,8)*0.05+'s';
-      c.innerHTML='<span class="sr-im"><img src="'+x.img+'" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="tag">'+esc(x.topic)+'</span><span class="dur">'+x.dur+'</span></span><b>'+hl(x.t,term)+'</b><small><span>'+fmt(x.d)+'</span><span>'+hl(x.s,term)+'</span><span>'+hl(x.sp,term)+'</span></small>';
-      c.addEventListener('click',function(){ if(x.url){ window.open(x.url,'_blank','noopener'); } else toast('The video link for “'+x.t+'” has not been added yet.'); });
+    list.forEach(function(x,i){ var c=document.createElement(x.url?'a':'div'); c.className='sr-card'; c.style.animationDelay=Math.min(i,8)*0.05+'s';
+      if(x.url){ c.href=x.url; c.target='_blank'; c.rel='noopener'; c.setAttribute('aria-label',(x.kind||'Open')+': '+x.t); }
+      c.innerHTML='<span class="sr-im"><img src="'+esc(x.img)+'" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="tag">'+esc(x.topic)+'</span>'+(x.dur?'<span class="dur">'+esc(x.dur)+'</span>':'')+'</span><b>'+hl(x.t,term)+'</b><small><span>'+fmt(x.d)+'</span>'+(x.s?'<span>'+hl(x.s,term)+'</span>':'')+'<span>'+hl(x.sp,term)+'</span>'+(x.kind?'<span class="sr-kind">'+x.kind+(x.kind==='Listen'?' on Telegram':' on YouTube')+'</span>':'')+'</small>';
       grid.appendChild(c); });
     empty.hidden=list.length>0;
     count.textContent=list.length+(list.length===1?' sermon':' sermons');
     clear.hidden=!(term||f||tt||topic!=='All');
   }
-  var tt0; function toast(m){ var el=document.getElementById('sr-toast'); el.textContent=m; el.hidden=false; clearTimeout(tt0); tt0=setTimeout(function(){ el.hidden=true; },3200); }
   function reset(){ q.value=''; from.value=''; to.value=''; topic='All'; Array.prototype.forEach.call(tabs.children,function(c,i){ c.setAttribute('aria-selected',i===0?'true':'false'); }); render(); }
   var deb; q.addEventListener('input',function(){ clearTimeout(deb); deb=setTimeout(render,120); });
   [from,to,sort].forEach(function(el){ el.addEventListener('change',render); });
   clear.addEventListener('click',reset); document.getElementById('sr-reset').addEventListener('click',reset);
-  var u=new URLSearchParams(location.search); if(u.get('topic')&&topics.indexOf(u.get('topic'))>0){ topic=u.get('topic'); Array.prototype.forEach.call(tabs.children,function(c){ c.setAttribute('aria-selected',c.firstChild.textContent===topic?'true':'false'); }); }
-  render();
+  count.textContent='Loading messages…';
+  fetch(API,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+    SERMONS=(j&&j.data||[]).map(map);
+    var u=new URLSearchParams(location.search); var topics=buildTabs();
+    if(u.get('topic')&&topics.indexOf(u.get('topic'))>0){ topic=u.get('topic'); Array.prototype.forEach.call(tabs.children,function(c){ c.setAttribute('aria-selected',c.firstChild.textContent===topic?'true':'false'); }); }
+    if(loading) loading.hidden=true; render();
+  }).catch(function(){ if(loading) loading.hidden=true; if(failed) failed.hidden=false; count.textContent=''; });
 })();
 </script>
 <style id="mx-style">

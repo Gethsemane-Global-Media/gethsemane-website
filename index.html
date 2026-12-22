@@ -1062,14 +1062,14 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   </div>
 </section>
 
-<!-- SERMONS (COZA "The Word works"). Link each card to the real message on YouTube -->
+<!-- SERMONS: the newest messages load from the Rooted message library; these cards show only if it cannot load -->
 <section class="sermons" id="sermons">
   <div class="wrap">
     <div class="sm-head"><div><span class="label">Sermons</span><h2 class="title">The Word that <em>presses out the oil</em></h2></div><a class="pill line" href="sermons.html">All messages<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
     <div class="sm-carousel" id="sm-carousel">
       <div class="sm-track" id="sm-track">
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-listen.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Series · Part 4</span></span><b>The Doctrine of Work &amp; Working</b><small>Sunday Service</small></a>
-        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-bibles.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Special service</span></span><b>Worship &amp; Healing Streams</b><small>Gethsemane</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-listen.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Message library</span></span><b>Every message, newest first</b><small>Listen or watch</small></a>
+        <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/word-bibles.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Monthly</span></span><b>Healing Streams</b><small>Special service</small></a>
         <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/prayer-bowed.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Thursdays</span></span><b>Oil Press</b><small>Prayer and the Word</small></a>
         <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/worship-standing.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Last Saturday</span></span><b>7 Hours with the Lord</b><small>Tarrying in His presence</small></a>
         <a class="sm" href="sermons.html"><span class="sm-im"><img src="img/congregation.webp" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">Sunday</span></span><b>Sunday Service</b><small>Worship · Word · Prayer</small></a>
@@ -1476,6 +1476,21 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
 /* Sermons carousel: centred card is full size, neighbours shrink and tilt; drag, buttons, dots, autoplay */
 (function(){
   var tr=document.getElementById('sm-track'); if(!tr) return;
+  /* Latest messages, live from the Rooted message library (the same source as the Gethsemane app). The cards in the HTML stay if it can't load. */
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function pic(k){ k=(k||'').toLowerCase(); if(/oil press/.test(k)) return 'img/prayer-bowed.webp'; if(/7 hours|tarry/.test(k)) return 'img/worship-standing.webp'; if(/healing|miracle|special/.test(k)) return 'img/word-bibles.webp'; if(/sunday|experience/.test(k)) return 'img/congregation.webp'; return 'img/word-listen.webp'; }
+  var done=false, t=setTimeout(function(){ if(!done){ done=true; start(); } },4000);
+  fetch('https://rooted.gethsemaneglobal.org/api/v1/sermons?per_page=6',{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    if(done) return; var list=(j&&j.data)||[]; if(list.length<3) throw 0;
+    tr.innerHTML=list.map(function(x){ var yt=/^https:\/\//i.test(x.youtube_video_url||'')?x.youtube_video_url:'', tg=/^https:\/\//i.test(x.telegram_audio_url||'')?x.telegram_audio_url:'';
+      var m=/(?:youtu\.be\/|[?&]v=|\/live\/)([\w-]{11})/.exec(yt), img=m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':pic(x.service_type);
+      var d=(x.date_preached||'').slice(0,10).split('-'), when=d.length===3?(+d[2])+' '+MON[+d[1]-1]+' '+d[0]:'';
+      var href=yt||tg||'sermons.html', ext=(yt||tg)?' target="_blank" rel="noopener"':'';
+      return '<a class="sm" href="'+esc(href)+'"'+ext+'><span class="sm-im"><img src="'+esc(img)+'" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="sm-tag">'+esc(String(x.service_type||'Message').replace(/\s*\(.*?\)\s*/g,' ').trim())+'</span></span><b>'+esc(x.title||'Message')+'</b><small>'+esc([x.speaker,when].filter(Boolean).join(' · '))+'</small></a>'; }).join('');
+    done=true; clearTimeout(t); start();
+  }).catch(function(){ if(!done){ done=true; clearTimeout(t); start(); } });
+  function start(){
   var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards=Array.prototype.slice.call(tr.children), dots=document.getElementById('sm-dots'), cur=0, raf=null, timer=null;
   cards.forEach(function(){ dots.appendChild(document.createElement('i')); });
@@ -1495,6 +1510,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   function restart(){ clearInterval(timer); if(!reduce) timer=setInterval(function(){ go(cur+1); },5500); }
   tr.addEventListener('mouseenter',function(){ clearInterval(timer); }); tr.addEventListener('mouseleave',restart);
   setTimeout(function(){ go(1); paint(); },50); restart();
+  }
 })();
 </script>
 <script>
