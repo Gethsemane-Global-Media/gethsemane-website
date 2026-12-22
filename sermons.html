@@ -58,6 +58,8 @@ main > section.page-intro + section{padding-top:calc(var(--sec)*.5)!important}
 .sr-card{text-decoration:none;color:inherit}
 .sr-card small .sr-kind{color:var(--olive);font-weight:600}
 .sr-app{margin-top:clamp(40px,6vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.sr-app-top{margin:0 0 clamp(28px,4vw,44px);padding:18px 22px;border:1px solid var(--line);border-top:3px solid var(--olive);border-radius:14px;background:var(--paper-2)}
+.sr-app-top p{color:var(--ink)}
 .sr-app p{color:var(--muted);max-width:34rem}
 </style></head><body>
 <style id="pt-style">
@@ -855,6 +857,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
 
 <section class="sr" aria-label="Sermon library">
   <div class="wrap">
+    <div class="sr-app sr-app-top"><p><b>For better controls and a better experience,</b> listen in the Gethsemane app at app.gethsemaneglobal.org or on the Gethsemane mobile app.</p><a class="pill dark" href="https://app.gethsemaneglobal.org" target="_blank" rel="noopener">Open the Gethsemane app<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
     <div class="sr-tools">
       <div class="sr-search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -873,7 +876,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
     <div class="sr-empty" id="sr-empty" hidden><h3>No sermons match</h3><p>Try another word, a different topic, or widen the dates.</p><button class="pill dark" type="button" id="sr-reset">Show all sermons<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
     <div class="sr-empty" id="sr-loading"><h3>Loading the message library…</h3></div>
     <div class="sr-empty" id="sr-failed" hidden><h3>The message library couldn’t load just now</h3><p>Please try again in a moment, or open the full library in the Gethsemane app.</p></div>
-    <div class="sr-app"><p>Listen with notes, track what you’ve heard and pick up where you left off in the Gethsemane app.</p><a class="pill dark" href="https://app.gethsemaneglobal.org/#/sermons" target="_blank" rel="noopener">Open the library in the app<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
+    <div class="sr-app"><p>For better controls and a better experience, use the Gethsemane app at app.gethsemaneglobal.org or the Gethsemane mobile app: notes, progress and pick up where you left off.</p><a class="pill dark" href="https://app.gethsemaneglobal.org/#/sermons" target="_blank" rel="noopener">Open the library in the app<span class="ar"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a></div>
   </div>
 </section>
 <div class="sr-toast" id="sr-toast" role="status" hidden></div>
