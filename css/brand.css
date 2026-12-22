@@ -1,6 +1,6 @@
 /* Brand alignment with the GKNI brand guide (Gethsemane Global design system).
    Loaded after each page's own styles so it overrides them in one place.
-   Tokens: gethsemane-brown #784814, root-brown #64381C, leaf-green #306800, oil-gold #F8D058,
+   Tokens: gethsemane-green #3F7800 (primary, the site's olive green), gethsemane-brown #784814 (secondary), root-brown #64381C, leaf-green #306800, oil-gold #F8D058,
    ink #2B1E12, ink-muted #5E5040, rule #D9C9AD, surface-warm #FBF7EC, night surface #1E160E.
    Type: Montserrat (display), Rubik (text), EB Garamond italic (Scripture). */
 @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(../fonts/ebgaramond-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -15,7 +15,7 @@
   --ink:#2B1E12;
   --muted:#5E5040;
   --line:#D9C9AD;
-  --olive:#306800;
+  --olive:#3F7800; /* gethsemane-green: the primary brand colour */
   --rust:#784814;
   --night:#1E160E;
   --lime:#F8D058;
@@ -37,12 +37,12 @@ body{font-family:"Rubik","Segoe UI",Arial,sans-serif}
 /* Eyebrows and labels: Montserrat 700, caps, wide tracking, ink-muted (passes 4.5:1) */
 .label{font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.2em}
 
-/* Focus ring: leaf-green */
-:focus-visible{outline-color:#306800}
+/* Focus ring: gethsemane-green */
+:focus-visible{outline-color:#3F7800}
 
 /* Scripture: EB Garamond italic, reference in caps with the version */
 .scripture:not(#_){font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.4}
-.scripture .scripture-ref:not(#_){font-family:"Rubik","Segoe UI",Arial,sans-serif;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;color:#306800}
+.scripture .scripture-ref:not(#_){font-family:"Rubik","Segoe UI",Arial,sans-serif;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.8rem;color:#3F7800}
 
 /* Logos */
 /* White logo file over photos, in place of recolouring the full-colour logo with a CSS filter */
