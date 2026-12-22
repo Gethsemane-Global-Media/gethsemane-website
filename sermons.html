@@ -1300,13 +1300,7 @@ footer .pill.light .ar{background:#2F5A20;color:#fff}
   function safe(u){ return (typeof u==='string' && /^https:\/\//i.test(u)) ? u : ''; }
   function ytId(u){ var m=/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/.exec(u||''); return m?m[1]:''; }
   function short(t){ return String(t||'Message').replace(/\s*\(.*?\)\s*/g,' ').trim(); }
-  function pic(x){ var k=(x.service_type||'').toLowerCase();
-    if(/oil press/.test(k)) return 'img/prayer-bowed.webp';
-    if(/7 hours|tarry/.test(k)) return 'img/worship-standing.webp';
-    if(/healing|miracle|special|conference|iopc/.test(k)) return 'img/word-bibles.webp';
-    if(/gsom|school/.test(k)) return 'img/gsom/about.webp';
-    if(/sunday|experience/.test(k)) return 'img/congregation.webp';
-    return 'img/word-listen.webp'; }
+  function pic(){ return 'img/sermon-placeholder.webp'; } /* one brand placeholder for messages with no picture */
   function part(p){ p=String(p||'').trim(); if(!p) return ''; if(/^\d+$/.test(p)) return 'Part '+p; var m=/^PT\s*(\d+)$/i.exec(p); return m?'Part '+m[1]:p; }
   function map(r){ var yt=safe(r.youtube_video_url), tg=safe(r.telegram_audio_url), id=ytId(yt);
     return { t:r.title||'Untitled message', s:r.series&&r.series.title?r.series.title:part(r.series_part), topic:short(r.service_type),
