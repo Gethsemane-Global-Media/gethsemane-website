@@ -1479,7 +1479,7 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
   /* Latest messages, live from the Rooted message library (the same source as the Gethsemane app). The cards in the HTML stay if it can't load. */
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function pic(k){ k=(k||'').toLowerCase(); if(/oil press/.test(k)) return 'img/prayer-bowed.webp'; if(/7 hours|tarry/.test(k)) return 'img/worship-standing.webp'; if(/healing|miracle|special/.test(k)) return 'img/word-bibles.webp'; if(/sunday|experience/.test(k)) return 'img/congregation.webp'; return 'img/word-listen.webp'; }
+  function pic(){ return 'img/sermon-placeholder.webp'; }
   var done=false, t=setTimeout(function(){ if(!done){ done=true; start(); } },4000);
   fetch('https://rooted.gethsemaneglobal.org/api/v1/sermons?per_page=6',{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
     if(done) return; var list=(j&&j.data)||[]; if(list.length<3) throw 0;
