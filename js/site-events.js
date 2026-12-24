@@ -39,8 +39,6 @@
     if (social) track('Social page opened', { on: social });
   }, true);
 
-  /* The prayer form isn't connected yet: this only counts how many people tried to use it. */
-  document.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'prayer-form') { var m = document.getElementById('pr-msg'); if (m && m.value.trim()) track('Prayer form used'); }
-  }, true);
+  /* Only that a request was sent, never a word of it */
+  document.addEventListener('prayer-sent', function () { track('Prayer request sent'); });
 })();
