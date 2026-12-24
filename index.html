@@ -1465,14 +1465,14 @@ html.pt-start .pt-curtain{transition:none;transform:translateY(100%)}
     for(var i=0;i<8;i++){
       var y=now.getFullYear(), mo=now.getMonth(), da=now.getDate()+i, dow=new Date(y,mo,da).getDay();
       list.push({n:'Daily Prayer',s:new Date(y,mo,da,12,0),e:new Date(y,mo,da,12,30)});
-      if(dow===4) list.push({n:'Oil Press',s:new Date(y,mo,da,17,0),e:new Date(y,mo,da,18,30)});
+      if(dow===4) list.push({n:'Oil Press',s:new Date(y,mo,da,18,0),e:new Date(y,mo,da,19,30),noEnd:true});
       if(dow===0) list.push({n:'Sunday Service',s:new Date(y,mo,da,17,0),e:new Date(y,mo,da,21,0)});
     }
     list.sort(function(a,b){return a.s-b.s;});
     var next=list.filter(function(x){return x.e>now;})[0]; if(!next) return;
     var live=next.s<=now, today=next.s.toDateString()===now.toDateString();
     var tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1).toDateString()===next.s.toDateString();
-    document.getElementById('clock-text').textContent=(live?'Now · ':'Next · ')+next.n+' · '+(live?'until '+fmt(next.e):(today?'Today ':tmr?'Tomorrow ':DAYS[next.s.getDay()]+' ')+fmt(next.s));
+    document.getElementById('clock-text').textContent=(live?'Now · ':'Next · ')+next.n+' · '+(live?(next.noEnd?'from '+fmt(next.s):'until '+fmt(next.e)):(today?'Today ':tmr?'Tomorrow ':DAYS[next.s.getDay()]+' ')+fmt(next.s));
   }
   updateNext(); setInterval(updateNext,60000);
 
