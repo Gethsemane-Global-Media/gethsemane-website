@@ -39,6 +39,9 @@ python3 -m http.server 8000
 - **Wave 7 registration is connected.** `register.html` sends each registration to the Google Form "GSOM Wave 7 Registration (website)" in the GSOM (gsom.gkni@gmail.com) Drive. If questions are added or renamed there, update `FORM_FIELDS` in `register.html` with the new entry ids.
 - **The prayer form is connected.** `index.html` sends it to Rooted (`/api/v1/prayer-requests`), which mails it to prayers@gethsemaneglobal.org and keeps no copy.
 - **The newsletter sign-up is not connected** (`index.html`): it only shows a preview message.
-- **Church addresses (confirmed 22 Dec 2026):** services are held at Treasure Spring Auditorium, opposite RCF, Bida, Niger State (Visit us "Service venue" and the Get directions link); the church office is opposite Federal Polytechnic, off Doko Road, Bida, Niger State (Visit us "Church office"). GSOM onsite classes keep the Fed Poly wording from 19 Dec.
+- **Church addresses (confirmed 22 Dec 2026):** services are held at Treasure Spring Auditorium, opposite RCF, Bida, Niger State (Visit us "Service venue"); the church office is opposite Federal Polytechnic, off Doko Road, Bida, Niger State (Visit us "Church office"). GSOM onsite classes keep the Fed Poly wording from 19 Dec.
+- **Get directions is off (24 Dec 2026):** Treasure Spring isn't on Google Maps, so the search it used showed a hall in Abuja first. To bring it back, get the exact map pin and add this after the `</dl>` in Visit us, in `index.html`. `PIN` is the latitude and longitude, like `9.0000,6.0000`:
+  `<a class="pill line" href="https://www.google.com/maps/search/?api=1&amp;query=PIN" target="_blank" rel="noopener" style="justify-self:start">Get directions<span class="ar"><svg aria-hidden="true"><use href="#ext"/></svg></span></a>`
+  The "Where is Gethsemane" answer had the same link after its last sentence.
 - **Links with no destination:** App Store / Google Play badges, and "Terms and conditions apply" on the GSOM page.
 - **Content to confirm with the church:** the "80+ students" figure and the timeline on the About and Story pages.
