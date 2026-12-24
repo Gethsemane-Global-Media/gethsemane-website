@@ -9,7 +9,7 @@ Static website for Gethsemane Kingdom Network International (GKNI) and its train
 | `index.html` | Church homepage: service times, sermons, testimonies, events, giving, visit and prayer request form |
 | `about.html` | Who we are, vision and missions, emblem, founder, journey |
 | `arms.html` | The four arms of expression and the six service units |
-| `sermons.html` | Sermons |
+| `templates/sermons.html` | Sermons, served at `/sermons.html` by `api/sermons.js`, which puts every message from Rooted in the page |
 | `story.html` | Our story |
 | `gsom.html` | Gethsemane School of Ministry: courses, training, values, Wave 7 (registration closes 30 January 2027) |
 | `register.html` | GSOM Wave 7 registration form |
@@ -25,6 +25,14 @@ Open `index.html` in a browser, or serve the folder:
 ```
 python3 -m http.server 8000
 ```
+
+## Search engines, AI assistants and reports
+
+- **Page details:** the block between `<!-- search:start -->` and `<!-- search:end -->` in each page's head holds its title, description, share picture and church facts (schema.org). If a service time, address, phone or FAQ answer changes on a page, change it there and in `llms.txt` too. On `gsom.html` the title and description sit just under that block.
+- **`robots.txt`, `sitemap.xml`, `llms.txt`:** add a new public page to the sitemap, and to `llms.txt` if people would ask about it.
+- **Sermons page:** edit `templates/sermons.html`. It needs `vercel dev` or a preview deployment to show the messages; a plain local server doesn't run `api/`.
+- **Reports:** `js/site-events.js` counts GSOM registrations, app visits, messages opened, directions, giving and contact presses. They show in Vercel, under Analytics, Events. It never sends anything a visitor typed.
+- **Tagged links:** share `https://gethsemaneglobal.org/gsom?utm_source=whatsapp` (or `telegram`, `flyer`, `facebook`) to see where visits come from, under the event "Came from a tagged link".
 
 ## Before going live
 

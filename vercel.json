@@ -3,12 +3,21 @@
     {
       "source": "/gsom",
       "destination": "/gsom.html"
+    },
+    {
+      "source": "/sermons.html",
+      "destination": "/api/sermons"
     }
   ],
   "redirects": [
     {
       "source": "/gsom/",
       "destination": "/gsom.html",
+      "permanent": false
+    },
+    {
+      "source": "/templates/(.*)",
+      "destination": "/sermons.html",
       "permanent": false
     }
   ],
@@ -31,5 +40,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/sermons.js": {
+      "includeFiles": "templates/sermons.html",
+      "maxDuration": 15
+    }
+  }
 }
