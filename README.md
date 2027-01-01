@@ -17,7 +17,7 @@ Static website for Gethsemane Kingdom Network International (GKNI) and its train
 | `terms.html` | GSOM terms and conditions (linked from the registration form) |
 | `privacy.html` | Privacy policy for the app, Rooted and this website, served at `/privacy` |
 | `terms-of-use.html` | Terms of use for the app, Rooted and this website, served at `/terms-of-use` |
-| `delete-account.html` | How to have an app account or Rooted information deleted, served at `/delete-account` |
+| `delete-account.html` | How to have a Gethsemane app account deleted, served at `/delete-account` |
 
 Images live in `img/` (GSOM images in `img/gsom/`).
 
