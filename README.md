@@ -15,6 +15,9 @@ Static website for Gethsemane Kingdom Network International (GKNI) and its train
 | `register.html` | GSOM Wave 7 registration form |
 | `welcome.html` | "You're registered" page shown after the GSOM form is submitted (WhatsApp group + roadmap) |
 | `terms.html` | GSOM terms and conditions (linked from the registration form) |
+| `privacy.html` | Privacy policy for the app, Rooted and this website, served at `/privacy` |
+| `terms-of-use.html` | Terms of use for the app, Rooted and this website, served at `/terms-of-use` |
+| `delete-account.html` | How to have an app account or Rooted information deleted, served at `/delete-account` |
 
 Images live in `img/` (GSOM images in `img/gsom/`).
 
